@@ -15,9 +15,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<StandardSudoku>();
-			},
-			.TestDataPath = "standard/"s
-		}
+			}
+		},
+		"standard/"s
 	);
 }
 

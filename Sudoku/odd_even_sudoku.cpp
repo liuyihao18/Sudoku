@@ -16,9 +16,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<OddEvenSudoku>();
-			},
-			.TestDataPath = "odd_even/"s
-		}
+			}
+		},
+		"odd_even/"s
 	);
 }
 

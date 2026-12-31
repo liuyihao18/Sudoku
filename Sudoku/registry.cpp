@@ -8,26 +8,34 @@ Registry &Registry::GetInstance()
 	return registry;
 }
 
-bool Registry::RegisterSudoku(SudokuType type, SudokuMetaData &&metaData)
+bool Registry::RegisterSudoku(SudokuType type, SudokuMetaData&& metaData, std::string&& testDataPath)
 {
-	if (Registrants.contains(type))
+	AllRegistrants[type] = std::move(metaData);
+	if (!testDataPath.empty())
 	{
-		std::ostringstream os;
-		os << "- "sv << metaData.Name << "重复注册"sv << "\n"sv;
-		std::cerr << os.str();
+		AllTestDataPath[type] = std::move(testDataPath);
 	}
-	Registrants[type] = std::move(metaData);
 	return true;
 }
 
 std::shared_ptr<class Sudoku> Registry::CreateSudoku(SudokuType type)
 {
-	if (!Registrants.contains(type))
+	if (!AllRegistrants.contains(type))
 	{
 		std::ostringstream os;
 		os << "- "sv << static_cast<int>(type) << "未注册"sv << "\n"sv;
 		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
-	return Registrants[type].Constructor();
+	return AllRegistrants[type].Constructor();
+}
+
+std::vector<std::string> Registry::GetAllTestDataPath() const
+{
+	std::vector<std::string> allPath;
+	for (const auto& [_, path] : AllTestDataPath)
+	{
+		allPath.emplace_back(path);
+	}
+	return allPath;
 }

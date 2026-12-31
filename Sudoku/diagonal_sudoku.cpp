@@ -15,9 +15,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<DiagonalSudoku>();
-			},
-			.TestDataPath = "diagonal/"s
-		}
+			}
+		},
+		"diagonal/"s
 	);
 }
 

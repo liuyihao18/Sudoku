@@ -15,9 +15,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<NoHorseSudoku>();
-			},
-			.TestDataPath = "no_horse/"s
-		}
+			}
+		},
+		"no_horse/"s
 	);
 
 	constexpr Position DIRECTIONS[8] = {

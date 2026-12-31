@@ -16,9 +16,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<WindowSudoku>();
-			},
-			.TestDataPath = "window/"s
-		}
+			}
+		},
+		"window/"s
 	);
 }
 

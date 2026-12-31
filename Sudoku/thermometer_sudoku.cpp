@@ -17,9 +17,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<ThermometerSudoku>();
-			},
-			.TestDataPath = "thermometer/"s
-		}
+			}
+		},
+		"thermometer/"s
 	);
 }
 

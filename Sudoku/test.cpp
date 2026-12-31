@@ -22,9 +22,9 @@ void TestAll()
 	const auto start = std::chrono::system_clock::now();
 	std::cout << "*** 开始批量测试 ***\n\n"sv;
 
-	for (const auto& [type, metaData] : Registry::GetInstance().GetRegistrants())
+	for (const auto& path : Registry::GetInstance().GetAllTestDataPath())
 	{
-		TestSudoku(metaData.TestDataPath);
+		TestSudoku(path);
 	}
 
 	const auto end = std::chrono::system_clock::now();

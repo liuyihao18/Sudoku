@@ -17,9 +17,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<ArrowSudoku>();
-			},
-			.TestDataPath = "arrow/"s
-		}
+			}
+		},
+		"arrow/"s
 	);
 }
 

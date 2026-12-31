@@ -12,14 +12,15 @@ public:
 	Registry& operator=(const Registry&) = delete;
 	Registry& operator=(Registry&&) = delete;
 
-	bool RegisterSudoku(SudokuType type, SudokuMetaData&& metaData);
+	bool RegisterSudoku(SudokuType type, SudokuMetaData&& metaData, std::string&& testDataPath = ""s);
 	std::shared_ptr<class Sudoku> CreateSudoku(SudokuType type);
 
-	const std::map<SudokuType, SudokuMetaData>& GetRegistrants() { return Registrants; };
+	std::vector<std::string> GetAllTestDataPath() const;
 
 private:
 	Registry() = default;
 	~Registry() = default;
 
-	std::map<SudokuType, SudokuMetaData> Registrants;
+	std::map<SudokuType, SudokuMetaData> AllRegistrants;
+	std::map<SudokuType, std::string> AllTestDataPath;
 };

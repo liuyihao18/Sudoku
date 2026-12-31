@@ -17,9 +17,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<ContinuousSudoku>();
-			},
-			.TestDataPath = "continuous/"s
-		}
+			}
+		},
+		"continuous/"s
 	);
 }
 

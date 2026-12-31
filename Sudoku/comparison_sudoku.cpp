@@ -16,9 +16,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<ComparisonSudoku>();
-			},
-			.TestDataPath = "comparison/"s
-		}
+			}
+		},
+		"comparison/"s
 	);
 
 	template <bool IsRowMatrix, size_t M, size_t N>

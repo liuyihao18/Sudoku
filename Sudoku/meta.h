@@ -22,6 +22,4 @@ struct SudokuMetaData
 
 	std::string_view Name;
 	SudokuConstructor Constructor;
-	
-	std::string TestDataPath;
 };

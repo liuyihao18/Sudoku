@@ -17,9 +17,9 @@ namespace
 			.Constructor =
 			[] {
 				return std::make_shared<KillerSudoku>();
-			},
-			.TestDataPath = "killer/"s
-		}
+			}
+		},
+		"killer/"s
 	);
 }
 
