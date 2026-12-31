@@ -29,26 +29,20 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions,
 	}
 
 	std::istringstream iss(line);
-	while (iss)
+	Position p;
+	while (iss >> p)
 	{
-		Position p{};
-		iss >> p.first >> p.second;
-		if (p.first == 0 && p.second == 0)
+		if (p.first == 0 || p.second == 0)
 		{
-			break;
+			std::ostringstream os;
+			os << "- "sv << sudokuName << "输入错误："sv
+				<< p << "\n"sv;
+			std::cerr << os.str();
+			throw std::runtime_error(os.str());
 		}
-		if (p.first != 0 && p.second != 0)
-		{
-			p.first--;
-			p.second--;
-			positions.emplace_back(p);
-			continue;
-		}
-		std::ostringstream os;
-		os << "- "sv << sudokuName << "约束错误："sv
-			<< p << " 不成组\n"sv;
-		std::cerr << os.str();
-		throw std::runtime_error(os.str());
+		p.first--;
+		p.second--;
+		positions.emplace_back(p);
 	}
 
 	return true;
@@ -64,26 +58,20 @@ bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Positi
 
 	std::istringstream iss(line);
 	iss >> headNum;
-	while (iss)
+	Position p;
+	while (iss >> p)
 	{
-		Position p{};
-		iss >> p.first >> p.second;
-		if (p.first == 0 && p.second == 0)
+		if (p.first == 0 || p.second == 0)
 		{
-			break;
+			std::ostringstream os;
+			os << "- "sv << sudokuName << "输入错误："sv
+				<< p << "\n"sv;
+			std::cerr << os.str();
+			throw std::runtime_error(os.str());
 		}
-		if (p.first != 0 && p.second != 0)
-		{
-			p.first--;
-			p.second--;
-			positions.emplace_back(p);
-			continue;
-		}
-		std::ostringstream os;
-		os << "- "sv << sudokuName << "约束错误："sv
-			<< p << " 不成组\n"sv;
-		std::cerr << os.str();
-		throw std::runtime_error(os.str());
+		p.first--;
+		p.second--;
+		positions.emplace_back(p);
 	}
 
 	return true;

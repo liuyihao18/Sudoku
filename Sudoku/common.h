@@ -37,6 +37,11 @@ inline bool IsValidPosition(const Position& p)
 	return p.first < ROW_SIZE && p.second < COL_SIZE;
 }
 
+inline std::istream& operator>>(std::istream& in, Position& p)
+{
+	return in >> p.first >> p.second;
+}
+
 inline std::ostream& operator<<(std::ostream& out, const Position& p)
 {
 	return out << "("sv << p.first + 1 << ", "sv << p.second + 1 << ")"sv;
