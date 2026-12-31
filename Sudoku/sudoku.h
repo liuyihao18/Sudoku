@@ -16,9 +16,6 @@ public:
 	virtual void InitializeConstraints();
 
 	[[nodiscard]] std::vector<Position> GetSpaces() const;
-
-	template <typename Func>
-	void AddConstraint(size_t i, size_t j, Func&& func);
 	[[nodiscard]] bool SatisfyConstraints(size_t i, size_t j, NumType num) const;
 
 	virtual void Read(std::istream& in);
@@ -52,6 +49,12 @@ public:
 
 	friend std::istream& operator>>(std::istream& in, Sudoku& sudoku);
 	friend std::ostream& operator<<(std::ostream& out, const Sudoku& sudoku);
+
+protected:
+	template <typename Func>
+	void AddConstraint(size_t i, size_t j, Func&& func);
+
+	virtual void CheckRead() const;
 
 private:
 	BoardType Board{};

@@ -4,6 +4,7 @@
 
 #include "io.h"
 #include "registry.h"
+#include "utils.h"
 
 namespace
 {
@@ -20,20 +21,6 @@ namespace
 			.TestDataPath = "continuous/"s
 		}
 	);
-
-	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
-	{
-		if (const int si1 = static_cast<int>(i1), sj1 = static_cast<int>(j1),
-		              si2 = static_cast<int>(i2), sj2 = static_cast<int>(j2);
-			!((abs(si2 - si1) == 0 && abs(sj2 - sj1) == 1) || (abs(si2 - si1) == 1 && abs(sj2 - sj1) == 0)))
-		{
-			std::ostringstream os;
-			os << "- "sv << NAME << "约束错误：("sv
-				<< si1 + 1 << ", "sv << sj1 + 1 << ") <-> ("sv << si2 + 1 << ", "sv << sj2 + 1 << ") 不连续\n"sv;
-			std::cerr << os.str();
-			throw std::runtime_error(os.str());
-		}
-	}
 }
 
 std::string_view ContinuousSudoku::GetName() const
@@ -47,7 +34,6 @@ void ContinuousSudoku::InitializeConstraints()
 	{
 		auto&& [i1, j1] = p1;
 		auto&& [i2, j2] = p2;
-		Check(i1, j1, i2, j2);
 		AddConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
 		{
 			return !sudoku(i2, j2) || sudoku(i2, j2) - num == 1 || num - sudoku(i2, j2) == 1;
@@ -84,5 +70,13 @@ void ContinuousSudoku::Read(std::istream& in)
 			}
 			ContinuousPositions.emplace_back(positions[0], positions[1]);
 		}
+	}
+}
+
+void ContinuousSudoku::CheckRead() const
+{
+	for (auto&& [p1, p2] : ContinuousPositions)
+	{
+		Utils::CheckContinuous(p1, p2, 1, NAME);
 	}
 }

@@ -31,3 +31,8 @@ inline size_t SquareK(const size_t i, const size_t j)
 {
 	return i / SQUARE_SIZE * SQUARE_COL_SIZE + j / SQUARE_SIZE;
 }
+
+inline std::ostream& operator<<(std::ostream& out, const Position& p)
+{
+	return out << "("sv << p.first + 1 << ", "sv << p.second + 1 << ")"sv;
+}

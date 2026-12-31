@@ -153,6 +153,7 @@
     <ClCompile Include="test.cpp" />
     <ClCompile Include="thermometer_sudoku.cpp" />
     <ClCompile Include="thread_pool.cpp" />
+    <ClCompile Include="utils.cpp" />
     <ClCompile Include="window_sudoku.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -174,6 +175,7 @@
     <ClInclude Include="test.h" />
     <ClInclude Include="thermometer_sudoku.h" />
     <ClInclude Include="thread_pool.h" />
+    <ClInclude Include="utils.h" />
     <ClInclude Include="window_sudoku.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

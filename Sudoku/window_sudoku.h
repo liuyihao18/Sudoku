@@ -14,6 +14,9 @@ public:
 
 	void Read(std::istream &in) override;
 
+protected:
+	void CheckRead() const override;
+
 private:
 	std::vector<Window> Windows;
 };

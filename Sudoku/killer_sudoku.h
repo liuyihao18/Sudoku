@@ -2,9 +2,18 @@
 
 #include "sudoku.h"
 
-class KillerSudoku final : public Sudoku
+class KillerSudoku : public Sudoku
 {
 	using Super = Sudoku;
+
+public:
+	std::string_view GetName() const override;
+	void InitializeConstraints() override;
+
+	void Read(std::istream& in) override;
+
+protected:
+	void CheckRead() const override;
 
 	struct Killer
 	{
@@ -12,12 +21,6 @@ class KillerSudoku final : public Sudoku
 		std::vector<Position> Positions;
 	};
 
-public:
-	[[nodiscard]] std::string_view GetName() const override;
-	void InitializeConstraints() override;
-
-	void Read(std::istream& in) override;
-
-private:
+protected:
 	std::vector<Killer> Killers;
 };

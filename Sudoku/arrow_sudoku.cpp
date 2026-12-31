@@ -4,6 +4,7 @@
 
 #include "io.h"
 #include "registry.h"
+#include "utils.h"
 
 namespace
 {
@@ -20,20 +21,6 @@ namespace
 			.TestDataPath = "arrow/"s
 		}
 	);
-
-	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
-	{
-		if (const int si1 = static_cast<int>(i1), sj1 = static_cast<int>(j1),
-		              si2 = static_cast<int>(i2), sj2 = static_cast<int>(j2);
-			abs(si2 - si1) > 1 || abs(sj2 - sj1) > 1)
-		{
-			std::ostringstream os;
-			os << "- "sv << NAME << "约束错误：("sv
-				<< si1 + 1 << ", "sv << sj1 + 1 << ") < ("sv << si2 + 1 << ", "sv << sj2 + 1 << ") 不连续\n"sv;
-			std::cerr << os.str();
-			throw std::runtime_error(os.str());
-		}
-	}
 }
 
 std::string_view ArrowSudoku::GetName() const
@@ -45,13 +32,6 @@ void ArrowSudoku::InitializeConstraints()
 {
 	for (const Arrow& arrow : Arrows)
 	{
-		for (size_t index = 0, n = arrow.size(); index + 1 < n; index++)
-		{
-			auto&& [i1, j1] = arrow[index];
-			auto&& [i2, j2] = arrow[index + 1];
-			Check(i1, j1, i2, j2);
-		}
-
 		for (auto&& [i, j] : arrow)
 		{
 			AddConstraint(i, j, [arrow, i, j](const Sudoku& sudoku, const NumType num)
@@ -109,5 +89,13 @@ void ArrowSudoku::Read(std::istream& in)
 		{
 			Arrows.emplace_back(std::move(arrow));
 		}
+	}
+}
+
+void ArrowSudoku::CheckRead() const
+{
+	for (const Arrow& arrow : Arrows)
+	{
+		Utils::CheckContinuous(arrow, 2, NAME);
 	}
 }

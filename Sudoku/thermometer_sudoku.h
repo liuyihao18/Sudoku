@@ -9,10 +9,13 @@ class ThermometerSudoku final : public Sudoku
 	using Thermometer = std::vector<Position>;
 
 public:
-	[[nodiscard]] std::string_view GetName() const override;
+	std::string_view GetName() const override;
 	void InitializeConstraints() override;
 
 	void Read(std::istream& in) override;
+
+protected:
+	void CheckRead() const override;
 
 private:
 	std::vector<Thermometer> Thermometers;

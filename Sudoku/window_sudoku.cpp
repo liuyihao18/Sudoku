@@ -20,19 +20,6 @@ namespace
 			.TestDataPath = "window/"s
 		}
 	);
-
-	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
-	{
-		if (i1 >= i2 || j1 >= j2
-			|| (i2 - i1) * (j2 - j1) > 9)
-		{
-			std::ostringstream os;
-			os << "- "sv << NAME << "约束错误：("sv
-				<< i1 + 1 << ", "sv << j1 + 1 << ") - ("sv << i2 + 1 << ", "sv << j2 + 1 << ") 异常窗口\n"sv;
-			std::cerr << os.str();
-			throw std::runtime_error(os.str());
-		}
-	}
 }
 
 std::string_view WindowSudoku::GetName() const
@@ -46,7 +33,6 @@ void WindowSudoku::InitializeConstraints()
 	{
 		auto&& [i1, j1] = p1;
 		auto&& [i2, j2] = p2;
-		Check(i1, j1, i2, j2);
 
 		for (size_t i = i1; i <= i2; i++)
 		{
@@ -94,5 +80,25 @@ void WindowSudoku::Read(std::istream& in)
 			}
 			Windows.emplace_back(positions[0], positions[1]);
 		}
+	}
+}
+
+void WindowSudoku::CheckRead() const
+{
+	auto CheckWindow = [](const Position& p1, const Position& p2)
+	{
+		if (p1.first >= p2.first || p1.second >= p2.second
+			|| (p2.first - p1.first) * (p2.second - p1.second) > 9)
+		{
+			std::ostringstream os;
+			os << "- "sv << NAME << "约束错误："sv
+				<< p1 << " -> "sv << p2 << "错误窗口\n"sv;
+			std::cerr << os.str();
+			throw std::runtime_error(os.str());
+		}
+	};
+	for (auto&& [p1, p2] : Windows)
+	{
+		CheckWindow(p1, p2);
 	}
 }

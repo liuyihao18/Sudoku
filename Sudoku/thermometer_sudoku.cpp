@@ -4,6 +4,7 @@
 
 #include "io.h"
 #include "registry.h"
+#include "utils.h"
 
 namespace
 {
@@ -20,20 +21,6 @@ namespace
 			.TestDataPath = "thermometer/"s
 		}
 	);
-
-	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
-	{
-		if (const int si1 = static_cast<int>(i1), sj1 = static_cast<int>(j1),
-		              si2 = static_cast<int>(i2), sj2 = static_cast<int>(j2);
-			abs(si2 - si1) > 1 || abs(sj2 - sj1) > 1)
-		{
-			std::ostringstream os;
-			os << "- "sv << "约束错误：("sv
-				<< si1 + 1 << ", "sv << sj1 + 1 << ") < ("sv << si2 + 1 << ", "sv << sj2 + 1 << ") 不连续\n"sv;
-			std::cerr << os.str();
-			throw std::runtime_error(os.str());
-		}
-	}
 }
 
 std::string_view ThermometerSudoku::GetName() const
@@ -50,8 +37,6 @@ void ThermometerSudoku::InitializeConstraints()
 		{
 			auto&& [i1, j1] = thermometer[m];
 			auto&& [i2, j2] = thermometer[m + 1];
-			Check(i1, j1, i2, j2);
-
 			AddConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
 			{
 				return !sudoku(i2, j2) || num < sudoku(i2, j2);
@@ -82,5 +67,13 @@ void ThermometerSudoku::Read(std::istream& in)
 		{
 			Thermometers.emplace_back(std::move(thermometer));
 		}
+	}
+}
+
+void ThermometerSudoku::CheckRead() const
+{
+	for (const Thermometer& thermometer : Thermometers)
+	{
+		Utils::CheckContinuous(thermometer, 2, NAME);
 	}
 }

@@ -36,7 +36,7 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions, co
 }
 
 bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Position>& positions,
-                   std::string_view sudokuName)
+				   std::string_view sudokuName)
 {
 	if (line.empty())
 	{

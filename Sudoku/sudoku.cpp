@@ -48,6 +48,8 @@ void Sudoku::Read(std::istream& in)
 			AddNum(i, j, num);
 		}
 	}
+	
+	CheckRead();
 }
 
 void Sudoku::Print(std::ostream& out) const
@@ -63,6 +65,10 @@ void Sudoku::Print(std::ostream& out) const
 		os << '\n';
 	}
 	out << os.str();
+}
+
+void Sudoku::CheckRead() const
+{
 }
 
 std::istream& operator>>(std::istream& in, Sudoku& sudoku)

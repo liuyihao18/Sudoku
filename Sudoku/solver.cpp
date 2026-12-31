@@ -114,90 +114,87 @@ namespace
 	}
 }
 
-namespace Solver
+bool Solver::Solve(Sudoku& sudoku)
 {
-	bool Solve(Sudoku& sudoku)
+	if (!CheckOnce(sudoku, sudoku.GetSpaces(), 0))
 	{
-		if (!CheckOnce(sudoku, sudoku.GetSpaces(), 0))
+		return false;
+	}
+
+	auto spaces = sudoku.GetSpaces();
+	if (spaces.empty())
+	{
+		return true;
+	}
+
+	std::vector<size_t> indexes(spaces.size());
+	std::ranges::iota(indexes, 0);
+
+	if constexpr (ENABLE_MAX_START)
+	{
+		std::vector<size_t> candidateCounts(spaces.size());
+		std::ranges::transform(
+			spaces, std::begin(candidateCounts),
+			[&sudoku](const Position& p)
+			{
+				auto&& [i, j] = p;
+				NumType null;
+				return CalculateCandidateCount(sudoku, i, j, null);
+			});
+
+		std::ranges::sort(indexes, [&candidateCounts](const size_t i1, const size_t i2)
+			{
+				return candidateCounts[i1] > candidateCounts[i2];
+			});
+	}
+	else if constexpr (ENABLE_RANDOM_START)
+	{
+		std::random_device rd{};
+		std::mt19937 g(rd());
+		std::ranges::shuffle(indexes, g);
+	}
+
+	auto&& [i, j] = spaces[indexes[0]];
+	auto solved = std::make_shared<std::atomic<bool>>(false);
+
+	std::vector<std::pair<std::future<bool>, std::shared_ptr<Sudoku>>> results;
+	for (NumType num = 1; num <= NUM_SIZE; num++)
+	{
+		if (!sudoku.SatisfyConstraints(i, j, num))
 		{
-			return false;
+			continue;
 		}
 
-		auto spaces = sudoku.GetSpaces();
-		if (spaces.empty())
-		{
-			return true;
-		}
-
-		std::vector<size_t> indexes(spaces.size());
-		std::ranges::iota(indexes, 0);
-
-		if constexpr (ENABLE_MAX_START)
-		{
-			std::vector<size_t> candidateCounts(spaces.size());
-			std::ranges::transform(
-				spaces, std::begin(candidateCounts),
-				[&sudoku](const Position& p)
+		auto copySudoku = std::make_shared<Sudoku>(sudoku);
+		copySudoku->AddNum(i, j, num);
+		results.emplace_back(
+			ThreadPool::GetInstance().AddTask(
+				[copySudoku, solved]
 				{
-					auto&& [i, j] = p;
-					NumType null;
-					return CalculateCandidateCount(sudoku, i, j, null);
-				});
+					return Dfs(*copySudoku, copySudoku->GetSpaces(), 0, solved);
+				}),
+			copySudoku);
+	}
 
-			std::ranges::sort(indexes, [&candidateCounts](const size_t i1, const size_t i2)
-				{
-					return candidateCounts[i1] > candidateCounts[i2];
-				});
-		}
-		else if constexpr (ENABLE_RANDOM_START)
+	while (std::ranges::any_of(results,
+		[](const std::pair<std::future<bool>, std::shared_ptr<Sudoku>>& result)
 		{
-			std::random_device rd{};
-			std::mt19937 g(rd());
-			std::ranges::shuffle(indexes, g);
-		}
-
-		auto&& [i, j] = spaces[indexes[0]];
-		auto solved = std::make_shared<std::atomic<bool>>(false);
-
-		std::vector<std::pair<std::future<bool>, std::shared_ptr<Sudoku>>> results;
-		for (NumType num = 1; num <= NUM_SIZE; num++)
+			return result.first.valid();
+		}))
+	{
+		for (auto&& [result, copySudoku] : results)
 		{
-			if (!sudoku.SatisfyConstraints(i, j, num))
+			if (!result.valid())
 			{
 				continue;
 			}
-
-			auto copySudoku = std::make_shared<Sudoku>(sudoku);
-			copySudoku->AddNum(i, j, num);
-			results.emplace_back(
-				ThreadPool::GetInstance().AddTask(
-					[copySudoku, solved]
-					{
-						return Dfs(*copySudoku, copySudoku->GetSpaces(), 0, solved);
-					}),
-				copySudoku);
-		}
-
-		while (std::ranges::any_of(results,
-			[](const std::pair<std::future<bool>, std::shared_ptr<Sudoku>> &result)
+			if (const std::future_status status = result.wait_for(std::chrono::milliseconds(1));
+				status == std::future_status::ready && result.get())
 			{
-				return result.first.valid();
-			}))
-		{
-			for (auto&& [result, copySudoku] : results)
-			{
-				if (!result.valid())
-				{
-					continue;
-				}
-				if (const std::future_status status = result.wait_for(std::chrono::milliseconds(1));
-					status == std::future_status::ready && result.get())
-				{
-					sudoku = std::move(*copySudoku);
-					return true;
-				}
+				sudoku = std::move(*copySudoku);
+				return true;
 			}
 		}
-		return false;
 	}
+	return false;
 }
