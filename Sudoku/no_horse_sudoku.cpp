@@ -2,11 +2,23 @@
 
 #include "no_horse_sudoku.h"
 
-#include "solver.h"
+#include "registry.h"
 
 namespace
 {
 	constexpr auto NAME{"无马数独"sv};
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::NoHorse,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<NoHorseSudoku>();
+			},
+			.TestDataPath = "no_horse/"s
+		}
+	);
 
 	constexpr Position DIRECTIONS[8]{
 		{1, 2},

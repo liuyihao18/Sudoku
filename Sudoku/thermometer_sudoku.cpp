@@ -2,11 +2,24 @@
 
 #include "thermometer_sudoku.h"
 
+#include "registry.h"
 #include "io.h"
 
 namespace
 {
 	constexpr auto NAME{"温度计数独"sv};
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::Thermometer,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<ThermometerSudoku>();
+			},
+			.TestDataPath = "thermometer/"s
+		}
+	);
 
 	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
 	{

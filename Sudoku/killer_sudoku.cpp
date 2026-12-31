@@ -2,11 +2,24 @@
 
 #include "killer_sudoku.h"
 
+#include "registry.h"
 #include "io.h"
 
 namespace
 {
 	constexpr auto NAME{"杀手数独"sv};
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::Killer,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<KillerSudoku>();
+			},
+			.TestDataPath = "killer/"s
+		}
+	);
 
 	void Check(const std::vector<Position>& positions)
 	{

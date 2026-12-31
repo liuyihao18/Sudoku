@@ -1,6 +1,8 @@
 ﻿#include "stdafx.h"
 
-#include "common.h"
+#include "registry.h"
+
+void SolveSudoku(const std::filesystem::path& path);
 
 namespace
 {
@@ -13,56 +15,6 @@ namespace
 			SolveSudoku(path);
 		}
 	}
-
-	void TestStandardSudoku()
-	{
-		TestSudoku("standard/"s);
-	}
-
-	void TestKillerSudoku()
-	{
-		TestSudoku("killer/"s);
-	}
-
-	void TestThermometerSudoku()
-	{
-		TestSudoku("thermometer/"s);
-	}
-
-	void TestOddEvenSudoku()
-	{
-		TestSudoku("odd_even/"s);
-	}
-
-	void TestContinuousSudoku()
-	{
-		TestSudoku("continuous/"s);
-	}
-
-	void TestNoHorseSudoku()
-	{
-		TestSudoku("no_horse/"s);
-	}
-
-	void TestDiagonalSudoku()
-	{
-		TestSudoku("diagonal/"s);
-	}
-
-	void TestComparisonSudoku()
-	{
-		TestSudoku("comparison/"s);
-	}
-
-	void TestArrowSudoku()
-	{
-		TestSudoku("arrow/"s);
-	}
-
-	void TestWindowSudoku()
-	{
-		TestSudoku("window/"s);
-	}
 }
 
 void TestAll()
@@ -70,16 +22,10 @@ void TestAll()
 	const auto start{std::chrono::system_clock::now()};
 	std::cout << "*** 开始批量测试 ***\n\n"sv;
 
-	TestStandardSudoku();
-	TestKillerSudoku();
-	TestThermometerSudoku();
-	TestOddEvenSudoku();
-	TestContinuousSudoku();
-	TestNoHorseSudoku();
-	TestDiagonalSudoku();
-	TestComparisonSudoku();
-	TestArrowSudoku();
-	TestWindowSudoku();
+	for (const auto& [type, metaData] : Registry::GetInstance().GetRegistrants())
+	{
+		TestSudoku(metaData.TestDataPath);
+	}
 
 	const auto end{std::chrono::system_clock::now()};
 	const auto duration{std::chrono::duration_cast<std::chrono::milliseconds>(end - start)};

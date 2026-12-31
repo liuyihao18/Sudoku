@@ -2,11 +2,24 @@
 
 #include "odd_even_sudoku.h"
 
+#include "registry.h"
 #include "io.h"
 
 namespace
 {
 	constexpr auto NAME{"奇偶数独"sv};
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::OddEven,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<OddEvenSudoku>();
+			},
+			.TestDataPath = "odd_even/"s
+		}
+	);
 }
 
 std::string_view OddEvenSudoku::GetName() const

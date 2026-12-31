@@ -2,11 +2,23 @@
 
 #include "diagonal_sudoku.h"
 
-#include "solver.h"
+#include "registry.h"
 
 namespace
 {
 	constexpr auto NAME{"对角线数独"sv};
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::Diagonal,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<DiagonalSudoku>();
+			},
+			.TestDataPath = "diagonal/"s
+		}
+	);
 }
 
 std::string_view DiagonalSudoku::GetName() const

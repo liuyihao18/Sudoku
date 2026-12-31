@@ -2,11 +2,25 @@
 
 #include "comparison_sudoku.h"
 
+#include "registry.h"
 #include "io.h"
 
 namespace
 {
 	constexpr auto NAME{"数比数独"sv};
+
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::Comparison,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<ComparisonSudoku>();
+			},
+			.TestDataPath = "comparison/"s
+		}
+	);
 
 	template <bool IsRowMatrix, size_t M, size_t N>
 	void TranslateComparisons(

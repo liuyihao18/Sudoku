@@ -2,11 +2,24 @@
 
 #include "continuous_sudoku.h"
 
+#include "registry.h"
 #include "io.h"
 
 namespace
 {
 	constexpr auto NAME{"连续数独"sv};
+
+	const bool registered = Registry::GetInstance().RegisterSudoku(
+		SudokuType::Continuous,
+		{
+			.Name = NAME,
+			.Constructor =
+			[] {
+				return std::make_shared<ContinuousSudoku>();
+			},
+			.TestDataPath = "continuous/"s
+		}
+	);
 
 	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
 	{

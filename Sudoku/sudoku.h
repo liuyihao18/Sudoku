@@ -1,8 +1,6 @@
 ﻿#pragma once
 #include "constant.h"
 
-class Solver;
-
 class Sudoku
 {
 public:
