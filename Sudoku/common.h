@@ -4,13 +4,13 @@ using NumType = int16_t;
 using Bitmap = uint16_t;
 using Position = std::pair<size_t, size_t>;
 
-constexpr NumType NUM_SIZE{9};
-constexpr size_t ROW_SIZE{9};
-constexpr size_t COL_SIZE{9};
-constexpr size_t SQUARE_SIZE{3};
-constexpr size_t SQUARE_ROW_SIZE{ROW_SIZE / SQUARE_SIZE};
-constexpr size_t SQUARE_COL_SIZE{COL_SIZE / SQUARE_SIZE};
-constexpr size_t BOARD_SIZE{ROW_SIZE * COL_SIZE};
+constexpr NumType NUM_SIZE = 9;
+constexpr size_t ROW_SIZE = 9;
+constexpr size_t COL_SIZE = 9;
+constexpr size_t SQUARE_SIZE = 3;
+constexpr size_t SQUARE_ROW_SIZE = ROW_SIZE / SQUARE_SIZE;
+constexpr size_t SQUARE_COL_SIZE = COL_SIZE / SQUARE_SIZE;
+constexpr size_t BOARD_SIZE = ROW_SIZE * COL_SIZE;
 
 static_assert(ROW_SIZE == NUM_SIZE);
 static_assert(COL_SIZE == NUM_SIZE);

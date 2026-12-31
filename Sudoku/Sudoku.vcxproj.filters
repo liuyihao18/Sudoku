@@ -122,7 +122,7 @@
     <ClInclude Include="window_sudoku.h">
       <Filter>头文件\Sudoku</Filter>
     </ClInclude>
-    <ClInclude Include="constant.h">
+    <ClInclude Include="common.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="registry.h">

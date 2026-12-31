@@ -1,4 +1,5 @@
 ﻿#pragma once
+
 #include "sudoku.h"
 
 class KillerSudoku final : public Sudoku
@@ -7,7 +8,7 @@ class KillerSudoku final : public Sudoku
 
 	struct Killer
 	{
-		NumType Sum{};
+		NumType Sum = 0;
 		std::vector<Position> Positions;
 	};
 

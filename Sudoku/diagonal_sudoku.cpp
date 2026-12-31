@@ -6,7 +6,7 @@
 
 namespace
 {
-	constexpr auto NAME{"对角线数独"sv};
+	constexpr auto NAME = "对角线数独"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::Diagonal,
@@ -28,14 +28,14 @@ std::string_view DiagonalSudoku::GetName() const
 
 void DiagonalSudoku::InitializeConstraints()
 {
-	for (size_t i{}; i < ROW_SIZE; i++)
+	for (size_t i = 0; i < ROW_SIZE; i++)
 	{
-		const size_t j{i};
+		const size_t j = i;
 		AddConstraint(i, j, [](const Sudoku& sudoku, const NumType num)
 		{
-			for (size_t ii{}; ii < ROW_SIZE; ii++)
+			for (size_t ii = 0; ii < ROW_SIZE; ii++)
 			{
-				if (const size_t jj{ii};
+				if (const size_t jj = ii;
 					num == sudoku(ii, jj))
 				{
 					return false;
@@ -44,14 +44,14 @@ void DiagonalSudoku::InitializeConstraints()
 			return true;
 		});
 	}
-	for (size_t i{}; i < ROW_SIZE; i++)
+	for (size_t i = 0; i < ROW_SIZE; i++)
 	{
-		const size_t j{COL_SIZE - i - 1};
+		const size_t j = COL_SIZE - i - 1;
 		AddConstraint(i, j, [](const Sudoku& sudoku, const NumType num)
 		{
-			for (size_t ii{}; ii < ROW_SIZE; ii++)
+			for (size_t ii = 0; ii < ROW_SIZE; ii++)
 			{
-				if (const size_t jj{COL_SIZE - ii - 1};
+				if (const size_t jj = COL_SIZE - ii - 1;
 					num == sudoku(ii, jj))
 				{
 					return false;

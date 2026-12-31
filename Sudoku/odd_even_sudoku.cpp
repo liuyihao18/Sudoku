@@ -2,12 +2,12 @@
 
 #include "odd_even_sudoku.h"
 
-#include "registry.h"
 #include "io.h"
+#include "registry.h"
 
 namespace
 {
-	constexpr auto NAME{"奇偶数独"sv};
+	constexpr auto NAME = "奇偶数独"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::OddEven,
@@ -54,16 +54,15 @@ void OddEvenSudoku::Read(std::istream& in)
 	 *   - 第一行为奇数位置：x1 y1 x2 y2 ...
 	 *   - 第二行为偶数位置：x1 y1 x2 y2 ...
 	 */
-	auto input{
+	auto input =
 		[&in](std::vector<Position>& positions)
 		{
-			std::string line{};
+			std::string line;
 			while (std::getline(in, line) && line.empty())
 			{
 			}
 			IO::ParseLine(line, positions, NAME);
-		}
-	};
+		};
 
 	input(Odd);
 	input(Even);

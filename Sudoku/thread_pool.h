@@ -21,7 +21,7 @@ private:
 	std::queue<std::function<void()>> Tasks;
 	std::mutex Mutex;
 	std::condition_variable ConditionVariable;
-	bool Stop{false};
+	bool Stop = false;
 };
 
 template <typename Func, typename... Args>

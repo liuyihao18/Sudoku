@@ -4,7 +4,7 @@
 
 ThreadPool& ThreadPool::GetInstance()
 {
-	static ThreadPool threadPool{9};
+	static ThreadPool threadPool(9);
 	return threadPool;
 }
 

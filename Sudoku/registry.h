@@ -1,7 +1,8 @@
-#pragma once
+﻿#pragma once
+
 #include "meta.h"
 
-class Registry 
+class Registry
 {
 public:
 	static Registry& GetInstance();

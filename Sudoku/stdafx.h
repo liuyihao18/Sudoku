@@ -1,4 +1,5 @@
 ﻿#pragma once
+
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -16,5 +17,6 @@
 #include <sstream>
 #include <string>
 #include <vector>
+
 using std::operator""s;
 using std::operator""sv;

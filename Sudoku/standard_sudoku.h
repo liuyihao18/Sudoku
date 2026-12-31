@@ -1,4 +1,5 @@
 ﻿#pragma once
+
 #include "sudoku.h"
 
 class StandardSudoku final : public Sudoku

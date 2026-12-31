@@ -2,6 +2,7 @@
 
 #include "solver.h"
 
+#include "common.h"
 #include "sudoku.h"
 #include "thread_pool.h"
 
@@ -13,8 +14,8 @@ namespace
 
 	size_t CalculateCandidateCount(const Sudoku& sudoku, const size_t i, const size_t j, NumType& targetNum)
 	{
-		size_t count{};
-		for (NumType num{ 1 }; num <= NUM_SIZE; num++)
+		size_t count = 0;
+		for (NumType num = 1; num <= NUM_SIZE; num++)
 		{
 			if (sudoku.SatisfyConstraints(i, j, num))
 			{
@@ -27,19 +28,19 @@ namespace
 
 	bool CheckOnce(Sudoku& sudoku, const std::vector<Position>& spaces, size_t pos)
 	{
-		bool checkOver{};
+		bool checkOver = false;
 		while (!checkOver)
 		{
 			checkOver = true;
-			for (const size_t n{ spaces.size() }; pos < n; pos++)
+			for (const size_t n = spaces.size(); pos < n; pos++)
 			{
-				auto&& [i, j] {spaces[pos]};
+				auto&& [i, j] = spaces[pos];
 				if (sudoku(i, j))
 				{
 					continue;
 				}
-				NumType targetNum{};
-				if (const size_t count{ CalculateCandidateCount(sudoku, i, j, targetNum) };
+				NumType targetNum = 0;
+				if (const size_t count = CalculateCandidateCount(sudoku, i, j, targetNum);
 					count == 1)
 				{
 					sudoku.AddNum(i, j, targetNum);
@@ -56,9 +57,9 @@ namespace
 
 	void RestoreSpaces(Sudoku& sudoku, const std::vector<Position>& spaces, size_t pos)
 	{
-		for (const size_t n{ spaces.size() }; pos < n; pos++)
+		for (const size_t n = spaces.size(); pos < n; pos++)
 		{
-			if (auto&& [i, j] {spaces[pos]};
+			if (auto&& [i, j] = spaces[pos];
 				sudoku(i, j))
 			{
 				sudoku.RemoveNum(i, j);
@@ -67,7 +68,7 @@ namespace
 	}
 
 	bool Dfs(Sudoku& sudoku, const std::vector<Position>& spaces, const size_t pos,
-		const std::shared_ptr<std::atomic<bool>>& solved)
+		     const std::shared_ptr<std::atomic<bool>>& solved)
 	{
 		if (*solved)
 		{
@@ -79,7 +80,7 @@ namespace
 			return true;
 		}
 
-		auto&& [i, j] {spaces[pos]};
+		auto&& [i, j] = spaces[pos];
 		if (sudoku(i, j))
 		{
 			return Dfs(sudoku, spaces, pos + 1, solved);
@@ -138,7 +139,7 @@ namespace Solver
 				spaces, std::begin(candidateCounts),
 				[&sudoku](const Position& p)
 				{
-					auto&& [i, j] {p};
+					auto&& [i, j] = p;
 					NumType null;
 					return CalculateCandidateCount(sudoku, i, j, null);
 				});
@@ -155,11 +156,11 @@ namespace Solver
 			std::ranges::shuffle(indexes, g);
 		}
 
-		auto [i, j] {spaces[indexes[0]]};
+		auto&& [i, j] = spaces[indexes[0]];
 		auto solved = std::make_shared<std::atomic<bool>>(false);
 
 		std::vector<std::pair<std::future<bool>, std::shared_ptr<Sudoku>>> results;
-		for (NumType num{ 1 }; num <= NUM_SIZE; num++)
+		for (NumType num = 1; num <= NUM_SIZE; num++)
 		{
 			if (!sudoku.SatisfyConstraints(i, j, num))
 			{
@@ -178,7 +179,7 @@ namespace Solver
 		}
 
 		while (std::ranges::any_of(results,
-			[](const std::pair<std::future<bool>, std::shared_ptr<Sudoku>>& result)
+			[](const std::pair<std::future<bool>, std::shared_ptr<Sudoku>> &result)
 			{
 				return result.first.valid();
 			}))

@@ -1,5 +1,6 @@
 ﻿#pragma once
-#include "constant.h"
+
+#include "common.h"
 
 class Sudoku
 {

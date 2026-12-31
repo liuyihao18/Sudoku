@@ -2,13 +2,12 @@
 
 #include "comparison_sudoku.h"
 
-#include "registry.h"
 #include "io.h"
+#include "registry.h"
 
 namespace
 {
-	constexpr auto NAME{"数比数独"sv};
-
+	constexpr auto NAME = "数比数独"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::Comparison,
@@ -27,19 +26,19 @@ namespace
 		const std::array<std::array<char, N>, M>& matrix,
 		std::vector<std::pair<Position, Position>>& outComparisons)
 	{
-		for (size_t i{}; i < M; i++)
+		for (size_t i = 0; i < M; i++)
 		{
-			for (size_t j{}; j < N; j++)
+			for (size_t j = 0; j < N; j++)
 			{
-				const Position p1{
+				const Position p1 = {
 					IsRowMatrix ? i : j,
 					IsRowMatrix ? j : i
 				};
-				const Position p2{
+				const Position p2 = {
 					IsRowMatrix ? i : j + 1,
 					IsRowMatrix ? j + 1 : i
 				};
-				switch (const char c{matrix[i][j]})
+				switch (const char c = matrix[i][j])
 				{
 				case '<':
 					{
@@ -77,8 +76,8 @@ void ComparisonSudoku::InitializeConstraints()
 {
 	for (auto&& [p1, p2] : Comparisons)
 	{
-		auto [i1, j1]{p1};
-		auto [i2, j2]{p2};
+		auto&& [i1, j1] = p1;
+		auto&& [i2, j2] = p2;
 		AddConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
 		{
 			return sudoku(i2, j2) == 0 || num < sudoku(i2, j2);
@@ -103,8 +102,8 @@ void ComparisonSudoku::Read(std::istream& in)
 	 *   - 矩阵必定是 9 行 8 列
 	 */
 
-	constexpr size_t m{9};
-	constexpr size_t n{8};
+	constexpr size_t m = 9;
+	constexpr size_t n = 8;
 
 	const auto rowComparisonMatrix = IO::GetMatrix<char, m, n>(in);
 	const auto colComparisonMatrix = IO::GetMatrix<char, m, n>(in);

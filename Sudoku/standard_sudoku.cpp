@@ -6,7 +6,7 @@
 
 namespace
 {
-	constexpr auto NAME{ "标准数独"sv };
+	constexpr auto NAME = "标准数独"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::Standard,

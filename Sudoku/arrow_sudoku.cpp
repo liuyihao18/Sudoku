@@ -2,12 +2,12 @@
 
 #include "arrow_sudoku.h"
 
-#include "registry.h"
 #include "io.h"
+#include "registry.h"
 
 namespace
 {
-	constexpr auto NAME{"箭头数独"sv};
+	constexpr auto NAME = "箭头数独"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::Arrow,
@@ -23,8 +23,8 @@ namespace
 
 	void Check(const size_t i1, const size_t j1, const size_t i2, const size_t j2)
 	{
-		if (const int si1{static_cast<int>(i1)}, sj1{static_cast<int>(j1)},
-		              si2{static_cast<int>(i2)}, sj2{static_cast<int>(j2)};
+		if (const int si1 = static_cast<int>(i1), sj1 = static_cast<int>(j1),
+		              si2 = static_cast<int>(i2), sj2 = static_cast<int>(j2);
 			abs(si2 - si1) > 1 || abs(sj2 - sj1) > 1)
 		{
 			std::ostringstream os;
@@ -45,10 +45,10 @@ void ArrowSudoku::InitializeConstraints()
 {
 	for (const Arrow& arrow : Arrows)
 	{
-		for (size_t index{0}, n{arrow.size()}; index + 1 < n; index++)
+		for (size_t index = 0, n = arrow.size(); index + 1 < n; index++)
 		{
-			auto [i1, j1]{arrow[index]};
-			auto [i2, j2]{arrow[index + 1]};
+			auto&& [i1, j1] = arrow[index];
+			auto&& [i2, j2] = arrow[index + 1];
 			Check(i1, j1, i2, j2);
 		}
 
@@ -56,9 +56,9 @@ void ArrowSudoku::InitializeConstraints()
 		{
 			AddConstraint(i, j, [arrow, i, j](const Sudoku& sudoku, const NumType num)
 			{
-				bool isStart;
-				NumType sum;
-				if (auto [startI, startJ]{arrow[0]};
+				bool isStart = false;
+				NumType sum = 0;
+				if (auto&& [startI, startJ] = arrow[0];
 					i == startI && j == startJ)
 				{
 					isStart = true;
@@ -70,11 +70,11 @@ void ArrowSudoku::InitializeConstraints()
 					sum = sudoku(startI, startJ);
 				}
 
-				bool hasZero{false};
-				NumType temp{0};
-				for (size_t index{1}, n{arrow.size()}; index < n; index++)
+				bool hasZero = false;
+				NumType temp = 0;
+				for (size_t index = 1, n = arrow.size(); index < n; index++)
 				{
-					auto [ii, jj] = arrow[index];
+					auto&& [ii, jj] = arrow[index];
 					if (ii == i && jj == j)
 					{
 						continue;
@@ -101,7 +101,7 @@ void ArrowSudoku::Read(std::istream& in)
 	 *   - x1 y1 x2 y2 x3 y3 ...
 	 *   - 满足 Board(x1, y1) = Board(x2, y2) + Board(x3, y3) + ...
 	 */
-	std::string line{};
+	std::string line;
 	while (std::getline(in, line))
 	{
 		if (Arrow arrow;

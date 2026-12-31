@@ -2,12 +2,12 @@
 
 #include "killer_sudoku.h"
 
-#include "registry.h"
 #include "io.h"
+#include "registry.h"
 
 namespace
 {
-	constexpr auto NAME{"杀手数独"sv};
+	constexpr auto NAME = "杀手数独"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::Killer,
@@ -23,26 +23,25 @@ namespace
 
 	void Check(const std::vector<Position>& positions)
 	{
-		auto distance{
+		auto distance =
 			[](const Position& p1, const Position& p2)
 			{
-				const size_t deltaI{p1.first <= p2.first ? p2.first - p1.first : p1.first - p2.first};
-				const size_t deltaJ{p1.second <= p2.second ? p2.second - p1.second : p1.second - p2.second};
+				const size_t deltaI = p1.first <= p2.first ? p2.first - p1.first : p1.first - p2.first;
+				const size_t deltaJ = p1.second <= p2.second ? p2.second - p1.second : p1.second - p2.second;
 				return deltaI + deltaJ;
-			}
-		};
+			};
 
-		for (size_t i{}, n{positions.size()}; i < n; i++)
+		for (size_t i = 0, n = positions.size(); i < n; i++)
 		{
-			size_t minDistance{0xffffffff};
-			Position p1{positions[i]};
-			for (size_t j{}; j < n; j++)
+			size_t minDistance = 0xffffffff;
+			Position p1 = positions[i];
+			for (size_t j = 0; j < n; j++)
 			{
 				if (j == i)
 				{
 					continue;
 				}
-				Position p2{positions[j]};
+				Position p2 = positions[j];
 				minDistance = std::min(minDistance, distance(p1, p2));
 			}
 
@@ -72,8 +71,8 @@ void KillerSudoku::InitializeConstraints()
 		{
 			AddConstraint(i, j, [killer, i, j](const Sudoku& sudoku, const NumType num)
 			{
-				bool hasZero{false};
-				NumType temp{0};
+				bool hasZero = false;
+				NumType temp = 0;
 				for (auto&& [ii, jj] : killer.Positions)
 				{
 					if (ii == i && jj == j)
@@ -99,7 +98,7 @@ void KillerSudoku::Read(std::istream& in)
 	 *   - sum x1 y1 x2 y2 ...
 	 *   - 满足 sum = Board(x1, y1) + Board(x2, y2) + ...
 	 */
-	std::string line{};
+	std::string line;
 	while (std::getline(in, line))
 	{
 		if (Killer killer;
