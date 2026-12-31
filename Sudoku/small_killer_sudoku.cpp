@@ -105,6 +105,7 @@ void SmallKillerSudoku::ReadExtraConstraints(std::istream& in)
 	std::string line;
 	while (std::getline(in, line) && i < SmallKillers.size())
 	{
+		SmallKillers[i]->clear();
 		if (IO::ParseLine(line, *SmallKillers[i], NAME))
 		{
 			i++;

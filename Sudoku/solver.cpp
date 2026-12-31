@@ -116,8 +116,6 @@ namespace
 
 bool Solver::Solve(Sudoku& sudoku)
 {
-	sudoku.InitializeExtraConstraints();
-
 	if (!CheckOnce(sudoku, sudoku.GetSpaces(), 0))
 	{
 		return false;

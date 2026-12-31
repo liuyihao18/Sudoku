@@ -57,6 +57,7 @@ void Sudoku::Read(std::istream& in)
 	
 	ReadExtraConstraints(in);
 	CheckExtraConstraints();
+	InitializeExtraConstraints();
 }
 
 void Sudoku::Print(std::ostream& out) const

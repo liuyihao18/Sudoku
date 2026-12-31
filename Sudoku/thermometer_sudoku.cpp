@@ -57,6 +57,7 @@ void ThermometerSudoku::ReadExtraConstraints(std::istream& in)
 	 *   - x1 y1 x2 y2 x3 y3 ...
 	 *   - 满足 Board(x1, y1) < Board(x2, y2) < Board(x3, y3) < ...
 	 */
+	Thermometers.clear();
 	std::string line;
 	while (std::getline(in, line))
 	{

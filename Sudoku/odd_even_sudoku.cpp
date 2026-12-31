@@ -55,13 +55,14 @@ void OddEvenSudoku::ReadExtraConstraints(std::istream& in)
 	auto input =
 		[&in](std::vector<Position>& positions)
 		{
+			positions.clear();
 			std::string line;
 			while (std::getline(in, line) && line.empty())
 			{
 			}
 			IO::ParseLine(line, positions, NAME);
 		};
-
+	
 	input(Odd);
 	input(Even);
 }
