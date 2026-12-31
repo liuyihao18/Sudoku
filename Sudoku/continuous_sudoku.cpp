@@ -36,7 +36,6 @@ void ContinuousSudoku::ReadExtraConstraints(std::istream& in)
 	 *   - x1 y1 x2 y2
 	 *   - 满足 |Board(x1, y1) - Board(x2, y2)| = 1
 	 */
-	ContinuousPositions.clear();
 	std::string line;
 	while (std::getline(in, line))
 	{

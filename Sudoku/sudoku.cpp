@@ -47,8 +47,6 @@ void Sudoku::Read(std::istream& in)
 	
 	ReadExtraConstraints(in);
 	CheckExtraConstraints();
-
-	ResetExtraConstraints();
 	InitExtraConstraints();
 }
 
@@ -77,14 +75,6 @@ void Sudoku::CheckExtraConstraints() const
 
 void Sudoku::InitExtraConstraints()
 {
-}
-
-void Sudoku::ResetExtraConstraints()
-{
-	for (auto&& ExtraConstraint : ExtraConstraints)
-	{
-		ExtraConstraint.clear();
-	}
 }
 
 void Sudoku::AddExtraConstraint(const size_t i, const size_t j, ConstraintType&& func)

@@ -54,7 +54,6 @@ protected:
 	virtual void CheckExtraConstraints() const;
 	virtual void InitExtraConstraints();
 
-	void ResetExtraConstraints();
 	void AddExtraConstraint(size_t i, size_t j, ConstraintType&& func);
 
 private:

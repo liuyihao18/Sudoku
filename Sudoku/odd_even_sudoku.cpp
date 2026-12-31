@@ -41,7 +41,6 @@ void OddEvenSudoku::ReadExtraConstraints(std::istream& in)
 			while (std::getline(in, line) && line.empty())
 			{
 			}
-			positions.clear();
 			IO::ParseLine(line, positions, NAME);
 		};
 	

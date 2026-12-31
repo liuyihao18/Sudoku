@@ -33,7 +33,6 @@ void WindowSudoku::ReadExtraConstraints(std::istream& in)
 	 * 窗口数独额外约束输入格式：
 	 *   - 每一行为一个窗口：x1 y1 x2 y2
 	 */
-	Windows.clear();
 	std::string line;
 	while (std::getline(in, line))
 	{

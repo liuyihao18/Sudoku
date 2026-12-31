@@ -36,7 +36,6 @@ void KillerSudoku::ReadExtraConstraints(std::istream& in)
 	 *   - sum x1 y1 x2 y2 ...
 	 *   - 满足 sum = Board(x1, y1) + Board(x2, y2) + ...
 	 */
-	Killers.clear();
 	std::string line;
 	while (std::getline(in, line))
 	{

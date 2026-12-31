@@ -74,7 +74,6 @@ void SmallKillerSudoku::ReadExtraConstraints(std::istream& in)
 	std::string line;
 	while (std::getline(in, line) && i < SmallKillers.size())
 	{
-		SmallKillers[i]->clear();
 		if (IO::ParseLine(line, *SmallKillers[i], NAME))
 		{
 			++i;
@@ -103,8 +102,6 @@ void SmallKillerSudoku::CheckExtraConstraints() const
 
 void SmallKillerSudoku::InitExtraConstraints()
 {
-	Killers.clear();
-
 	auto transformKiller = [this](const std::vector<NumType>& SmallKiller, bool main, bool revert)
 	{
 		for (size_t i = 0, n = SmallKiller.size(); i < n; ++i)

@@ -82,8 +82,6 @@ void ComparisonSudoku::ReadExtraConstraints(std::istream& in)
 	 *   - 关系有三种：小于（<）、大于（>）和无关系（.）
 	 *   - 矩阵必定是 9 行 8 列
 	 */
-	Comparisons.clear();
-
 	constexpr size_t m = 9;
 	constexpr size_t n = 8;
 
