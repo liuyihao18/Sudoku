@@ -53,10 +53,8 @@ void KillerSudoku::InitializeConstraints()
 	}
 }
 
-void KillerSudoku::Read(std::istream& in)
+void KillerSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Super::Read(in);
-
 	/**
 	 * 杀手数独额外约束输入格式：
 	 *   - 每一行一个范围和

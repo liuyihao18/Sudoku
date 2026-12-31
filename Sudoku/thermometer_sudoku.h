@@ -12,9 +12,8 @@ public:
 	std::string_view GetName() const override;
 	void InitializeConstraints() override;
 
-	void Read(std::istream& in) override;
-
 protected:
+	void ReadExtraConstraints(std::istream& in) override;
 	void CheckRead() const override;
 
 private:

@@ -18,8 +18,8 @@ public:
 	[[nodiscard]] std::vector<Position> GetSpaces() const;
 	[[nodiscard]] bool SatisfyConstraints(size_t i, size_t j, NumType num) const;
 
-	virtual void Read(std::istream& in);
-	virtual void Print(std::ostream& out) const;
+	void Read(std::istream& in);
+    void Print(std::ostream& out) const;
 
 	[[nodiscard]] bool HasConflict(const size_t i, const size_t j, const NumType num) const
 	{
@@ -54,6 +54,7 @@ protected:
 	template <typename Func>
 	void AddConstraint(size_t i, size_t j, Func&& func);
 
+	virtual void ReadExtraConstraints(std::istream& in);
 	virtual void CheckRead() const;
 
 private:

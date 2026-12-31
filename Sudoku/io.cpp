@@ -2,7 +2,26 @@
 
 #include "io.h"
 
-bool IO::ParseLine(const std::string& line, std::vector<Position>& positions, const std::string_view sudokuName)
+bool IO::ParseLine(const std::string& line, std::vector<NumType>& nums,
+				   const std::string_view sudokuName)
+{
+	if (line.empty())
+	{
+		return false;
+	}
+
+	std::istringstream iss(line);
+	NumType num;
+	while (iss >> num)
+	{
+		nums.emplace_back(num);
+	}
+
+	return true;
+}
+
+bool IO::ParseLine(const std::string& line, std::vector<Position>& positions, 
+				   const std::string_view sudokuName)
 {
 	if (line.empty())
 	{
@@ -26,8 +45,8 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions, co
 			continue;
 		}
 		std::ostringstream os;
-		os << "- "sv << sudokuName << "约束错误：("sv
-			<< p.first << ", "sv << p.second << ") 不成组\n"sv;
+		os << "- "sv << sudokuName << "约束错误："sv
+			<< p << " 不成组\n"sv;
 		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
@@ -36,7 +55,7 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions, co
 }
 
 bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Position>& positions,
-				   std::string_view sudokuName)
+				   const std::string_view sudokuName)
 {
 	if (line.empty())
 	{
@@ -61,8 +80,8 @@ bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Positi
 			continue;
 		}
 		std::ostringstream os;
-		os << "- "sv << sudokuName << "约束错误：("sv
-			<< p.first << ", "sv << p.second << ") 不成组\n"sv;
+		os << "- "sv << sudokuName << "约束错误："sv
+			<< p << " 不成组\n"sv;
 		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}

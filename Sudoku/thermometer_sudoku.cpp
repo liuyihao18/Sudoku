@@ -49,10 +49,8 @@ void ThermometerSudoku::InitializeConstraints()
 	}
 }
 
-void ThermometerSudoku::Read(std::istream& in)
+void ThermometerSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Super::Read(in);
-
 	/**
 	 * 温度计数独额外约束输入格式：
 	 *   - 每一行一条温度计链，位置按从小到大排列

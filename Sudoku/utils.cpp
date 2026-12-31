@@ -13,7 +13,7 @@ namespace
 }
 
 void Utils::CheckContinuous(const Position& p1, const Position& p2, const size_t minDistance,
-							std::string_view sudokuName)
+							const std::string_view sudokuName)
 {
 	if (const size_t distance = Distance(p1, p2);
 		distance > minDistance)
@@ -27,7 +27,7 @@ void Utils::CheckContinuous(const Position& p1, const Position& p2, const size_t
 }
 
 void Utils::CheckContinuous(const std::vector<Position>& positions, const size_t minDistance,
-							std::string_view sudokuName)
+							const std::string_view sudokuName)
 {
 	for (size_t i = 0, n = positions.size(); i + 1 < n; i++)
 	{
@@ -36,7 +36,7 @@ void Utils::CheckContinuous(const std::vector<Position>& positions, const size_t
 }
 
 void Utils::CheckAreaContinuous(const std::vector<Position>& positions, size_t threshold,
-								std::string_view sudokuName)
+								const std::string_view sudokuName)
 {
 	for (size_t i = 0, n = positions.size(); i < n; i++)
 	{

@@ -57,10 +57,8 @@ void WindowSudoku::InitializeConstraints()
 	}
 }
 
-void WindowSudoku::Read(std::istream& in)
+void WindowSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Sudoku::Read(in);
-
 	/**
 	 * 窗口数独额外约束输入格式：
 	 *   - 每一行为一个窗口：x1 y1 x2 y2

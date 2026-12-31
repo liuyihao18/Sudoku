@@ -15,6 +15,7 @@ public:
 	bool RegisterSudoku(SudokuType type, SudokuMetaData&& metaData, std::string&& testDataPath = ""s);
 	std::shared_ptr<class Sudoku> CreateSudoku(SudokuType type);
 
+	std::string GetTypeTestDataPath(SudokuType type) const;
 	std::vector<std::string> GetAllTestDataPath() const;
 
 private:

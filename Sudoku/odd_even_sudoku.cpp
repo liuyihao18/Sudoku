@@ -45,10 +45,8 @@ void OddEvenSudoku::InitializeConstraints()
 	}
 }
 
-void OddEvenSudoku::Read(std::istream& in)
+void OddEvenSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Super::Read(in);
-
 	/**
 	 * 奇偶数独额外约束输入格式：
 	 *   - 第一行为奇数位置：x1 y1 x2 y2 ...

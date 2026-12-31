@@ -9,16 +9,16 @@ namespace
 {
 	std::string GetCurrentTimestamp()
 	{
-		const std::chrono::system_clock::time_point timePoint{ std::chrono::system_clock::now() };
-		const std::time_t timestamp{ std::chrono::system_clock::to_time_t(timePoint) };
+		const std::chrono::system_clock::time_point timePoint = std::chrono::system_clock::now();
+		const std::time_t timestamp = std::chrono::system_clock::to_time_t(timePoint);
 		return std::to_string(timestamp);
 	}
 
-	const std::filesystem::path LOG_PATH{ "log/"s + GetCurrentTimestamp() + ".log"s };
+	const std::filesystem::path LOG_PATH = "log/"s + GetCurrentTimestamp() + ".log"s;
 
 	std::shared_ptr<Sudoku> ReadSudoku(std::istream& in)
 	{
-		int type{};
+		int32_t type = 0;
 		in >> type;
 
 		std::shared_ptr<Sudoku> sudoku = Registry::GetInstance().CreateSudoku(static_cast<SudokuType>(type));
@@ -40,8 +40,6 @@ void SolveSudoku(const std::filesystem::path& path)
 		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
-	std::ifstream is(path);
-	auto sudoku{ ReadSudoku(is) };
 	os.str(""s);
 	os << "文件: "sv << path << '\n';
 #ifdef _DEBUG
@@ -50,10 +48,12 @@ void SolveSudoku(const std::filesystem::path& path)
 	os << "模式: Release"sv << '\n';
 #endif
 	std::cout << os.str();
-	auto start{ std::chrono::system_clock::now() };
+	std::ifstream is(path);
+	auto start = std::chrono::system_clock::now();
+	auto sudoku = ReadSudoku(is);
 	Solver::Solve(*sudoku);
-	auto end{ std::chrono::system_clock::now() };
-	auto duration{ std::chrono::duration_cast<std::chrono::milliseconds>(end - start) };
+	auto end = std::chrono::system_clock::now();
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
 	os.str(""s);
 	os << "用时: "sv << duration << "\n\n";
 	std::cout << os.str();

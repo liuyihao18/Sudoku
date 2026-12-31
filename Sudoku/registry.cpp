@@ -23,11 +23,23 @@ std::shared_ptr<class Sudoku> Registry::CreateSudoku(SudokuType type)
 	if (!AllRegistrants.contains(type))
 	{
 		std::ostringstream os;
-		os << "- "sv << static_cast<int>(type) << "未注册"sv << "\n"sv;
+		os << "- Type "sv << static_cast<int32_t>(type) << " 未注册\n"sv;
 		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
-	return AllRegistrants[type].Constructor();
+	return AllRegistrants.at(type).Constructor();
+}
+
+std::string Registry::GetTypeTestDataPath(SudokuType type) const
+{
+	if (!AllTestDataPath.contains(type))
+	{
+		std::ostringstream os;
+		os << "- Type "sv << static_cast<int32_t>(type) << " 无数据集\n"sv;
+		std::cerr << os.str();
+		throw std::runtime_error(os.str());
+	}
+	return AllTestDataPath.at(type);
 }
 
 std::vector<std::string> Registry::GetAllTestDataPath() const

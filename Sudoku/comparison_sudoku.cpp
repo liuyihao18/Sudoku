@@ -89,10 +89,8 @@ void ComparisonSudoku::InitializeConstraints()
 	}
 }
 
-void ComparisonSudoku::Read(std::istream& in)
+void ComparisonSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Super::Read(in);
-
 	/**
 	 * 数比数独额外约束输入格式：
 	 *   - 两个矩阵

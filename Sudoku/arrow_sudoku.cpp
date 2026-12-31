@@ -71,10 +71,8 @@ void ArrowSudoku::InitializeConstraints()
 	}
 }
 
-void ArrowSudoku::Read(std::istream& in)
+void ArrowSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Super::Read(in);
-
 	/**
 	 * 箭头数独额外约束输入格式：
 	 *   - 每一行一个箭头，第一个元素是箭头起点

@@ -45,10 +45,8 @@ void ContinuousSudoku::InitializeConstraints()
 	}
 }
 
-void ContinuousSudoku::Read(std::istream& in)
+void ContinuousSudoku::ReadExtraConstraints(std::istream& in)
 {
-	Super::Read(in);
-
 	/**
 	 * 连续数独额外约束输入格式：
 	 *   - 每一行一条连续约束
