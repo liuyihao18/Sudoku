@@ -39,7 +39,10 @@ inline bool IsValidPosition(const Position& p)
 
 inline std::istream& operator>>(std::istream& in, Position& p)
 {
-	return in >> p.first >> p.second;
+	in >> p.first >> p.second;
+	--p.first;
+	--p.second;
+	return in;
 }
 
 inline std::ostream& operator<<(std::ostream& out, const Position& p)

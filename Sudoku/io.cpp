@@ -32,7 +32,8 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions,
 	Position p;
 	while (iss >> p)
 	{
-		if (p.first == 0 || p.second == 0)
+		if (p.first < 0 || p.second < 0
+			|| p.first >= ROW_SIZE || p.second >= COL_SIZE)
 		{
 			std::ostringstream os;
 			os << "- "sv << sudokuName << "输入错误："sv
@@ -40,8 +41,6 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions,
 			std::cerr << os.str();
 			throw std::runtime_error(os.str());
 		}
-		p.first--;
-		p.second--;
 		positions.emplace_back(p);
 	}
 
@@ -61,7 +60,8 @@ bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Positi
 	Position p;
 	while (iss >> p)
 	{
-		if (p.first == 0 || p.second == 0)
+		if (p.first < 0 || p.second < 0
+			|| p.first >= ROW_SIZE || p.second >= COL_SIZE)
 		{
 			std::ostringstream os;
 			os << "- "sv << sudokuName << "输入错误："sv
@@ -69,8 +69,6 @@ bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Positi
 			std::cerr << os.str();
 			throw std::runtime_error(os.str());
 		}
-		p.first--;
-		p.second--;
 		positions.emplace_back(p);
 	}
 

@@ -24,7 +24,7 @@ namespace
 	std::vector<Position> GetMainDiagonal(int32_t offset)
 	{
 		std::vector<Position> diagonalPositions;
-		for (size_t i = 0; i < ROW_SIZE; i++)
+		for (size_t i = 0; i < ROW_SIZE; ++i)
 		{
 			Position p = { i, i + offset };
 			if (IsValidPosition(p))
@@ -38,7 +38,7 @@ namespace
 	std::vector<Position> GetAntiDiagonal(int32_t offset)
 	{
 		std::vector<Position> antiDiagonalPositions;
-		for (size_t i = 0; i < ROW_SIZE; i++)
+		for (size_t i = 0; i < ROW_SIZE; ++i)
 		{
 			Position p = { i, COL_SIZE - i - offset - 1 };
 			if (IsValidPosition(p))
@@ -77,7 +77,7 @@ void SmallKillerSudoku::ReadExtraConstraints(std::istream& in)
 		SmallKillers[i]->clear();
 		if (IO::ParseLine(line, *SmallKillers[i], NAME))
 		{
-			i++;
+			++i;
 		}
 	}
 }
@@ -107,7 +107,7 @@ void SmallKillerSudoku::InitExtraConstraints()
 
 	auto transformKiller = [this](const std::vector<NumType>& SmallKiller, bool main, bool revert)
 	{
-		for (size_t i = 0, n = SmallKiller.size(); i < n; i++)
+		for (size_t i = 0, n = SmallKiller.size(); i < n; ++i)
 		{
 			const NumType Sum = SmallKiller[i];
 			if (Sum <= 0)

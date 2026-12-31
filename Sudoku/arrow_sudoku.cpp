@@ -80,7 +80,7 @@ void ArrowSudoku::InitExtraConstraints()
 
 				bool hasZero = false;
 				NumType temp = 0;
-				for (size_t index = 1, n = arrow.size(); index < n; index++)
+				for (size_t index = 1, n = arrow.size(); index < n; ++index)
 				{
 					auto&& [ii, jj] = arrow[index];
 					if (ii == i && jj == j)

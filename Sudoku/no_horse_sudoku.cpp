@@ -39,9 +39,9 @@ std::string_view NoHorseSudoku::GetName() const
 
 void NoHorseSudoku::InitExtraConstraints()
 {
-	for (size_t i = 0; i < ROW_SIZE; i++)
+	for (size_t i = 0; i < ROW_SIZE; ++i)
 	{
-		for (size_t j = 0; j < COL_SIZE; j++)
+		for (size_t j = 0; j < COL_SIZE; ++j)
 		{
 			AddExtraConstraint(i, j, [i, j](const Sudoku& sudoku, const NumType num)
 			{

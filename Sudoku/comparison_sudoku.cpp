@@ -26,9 +26,9 @@ namespace
 		const std::array<std::array<char, N>, M>& matrix,
 		std::vector<std::pair<Position, Position>>& outComparisons)
 	{
-		for (size_t i = 0; i < M; i++)
+		for (size_t i = 0; i < M; ++i)
 		{
-			for (size_t j = 0; j < N; j++)
+			for (size_t j = 0; j < N; ++j)
 			{
 				const Position p1 = {
 					IsRowMatrix ? i : j,

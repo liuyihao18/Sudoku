@@ -61,7 +61,7 @@ void ThermometerSudoku::InitExtraConstraints()
 	for (const Thermometer& thermometer : Thermometers)
 	{
 		const size_t n = thermometer.size();
-		for (size_t m = 0; m + 1 < n; m++)
+		for (size_t m = 0; m + 1 < n; ++m)
 		{
 			auto&& [i1, j1] = thermometer[m];
 			auto&& [i2, j2] = thermometer[m + 1];

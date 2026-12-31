@@ -17,9 +17,9 @@ namespace IO
 	std::array<std::array<T, N>, M> GetMatrix(std::istream& in)
 	{
 		std::array<std::array<T, N>, M> matrix{};
-		for (size_t i = 0; i < M; i++)
+		for (size_t i = 0; i < M; ++i)
 		{
-			for (size_t j = 0; j < N; j++)
+			for (size_t j = 0; j < N; ++j)
 			{
 				in >> matrix[i][j];
 			}

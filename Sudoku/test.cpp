@@ -8,7 +8,7 @@ namespace
 {
 	void TestSudoku(const std::string& dirName)
 	{
-		for (size_t i = 1; i <= 5; i++)
+		for (size_t i = 1; i <= 5; ++i)
 		{
 			const auto filename = "sudoku"s + std::to_string(i) + ".txt"s;
 			std::filesystem::path path(dirName + filename);

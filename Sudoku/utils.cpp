@@ -29,7 +29,7 @@ void Utils::CheckContinuous(const Position& p1, const Position& p2, const size_t
 void Utils::CheckContinuous(const std::vector<Position>& positions, const size_t minDistance,
 							const std::string_view sudokuName)
 {
-	for (size_t i = 0, n = positions.size(); i + 1 < n; i++)
+	for (size_t i = 0, n = positions.size(); i + 1 < n; ++i)
 	{
 		CheckContinuous(positions[i], positions[i + 1], minDistance, sudokuName);
 	}
@@ -38,11 +38,11 @@ void Utils::CheckContinuous(const std::vector<Position>& positions, const size_t
 void Utils::CheckAreaContinuous(const std::vector<Position>& positions, size_t threshold,
 								const std::string_view sudokuName)
 {
-	for (size_t i = 0, n = positions.size(); i < n; i++)
+	for (size_t i = 0, n = positions.size(); i < n; ++i)
 	{
 		size_t minDistance = 0xffffffff;
 		Position p1 = positions[i];
-		for (size_t j = 0; j < n; j++)
+		for (size_t j = 0; j < n; ++j)
 		{
 			if (j == i)
 			{

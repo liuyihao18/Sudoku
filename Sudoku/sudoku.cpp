@@ -10,9 +10,9 @@ std::string_view Sudoku::GetName() const
 std::vector<Position> Sudoku::GetSpaces() const
 {
 	std::vector<Position> spaces;
-	for (size_t i = 0; i < ROW_SIZE; i++)
+	for (size_t i = 0; i < ROW_SIZE; ++i)
 	{
-		for (size_t j = 0; j < COL_SIZE; j++)
+		for (size_t j = 0; j < COL_SIZE; ++j)
 		{
 			if (!Board[K(i, j)])
 			{
@@ -35,9 +35,9 @@ bool Sudoku::SatisfyConstraints(const size_t i, const size_t j, NumType num) con
 
 void Sudoku::Read(std::istream& in)
 {
-	for (size_t i = 0; i < ROW_SIZE; i++)
+	for (size_t i = 0; i < ROW_SIZE; ++i)
 	{
-		for (size_t j = 0; j < COL_SIZE; j++)
+		for (size_t j = 0; j < COL_SIZE; ++j)
 		{
 			NumType num = 0;
 			in >> num;
@@ -56,9 +56,9 @@ void Sudoku::Print(std::ostream& out) const
 {
 	std::ostringstream os;
 	os << "-> "sv << GetName() << '\n';
-	for (size_t i = 0; i < ROW_SIZE; i++)
+	for (size_t i = 0; i < ROW_SIZE; ++i)
 	{
-		for (size_t j = 0; j < COL_SIZE; j++)
+		for (size_t j = 0; j < COL_SIZE; ++j)
 		{
 			os << Board[K(i, j)] << " "sv;
 		}

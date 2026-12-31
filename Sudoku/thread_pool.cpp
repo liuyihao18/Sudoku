@@ -10,7 +10,7 @@ ThreadPool& ThreadPool::GetInstance()
 
 ThreadPool::ThreadPool(const size_t capacity)
 {
-	for (size_t i = 0; i < capacity; i++)
+	for (size_t i = 0; i < capacity; ++i)
 	{
 		Workers.emplace_back(
 			[this, i]

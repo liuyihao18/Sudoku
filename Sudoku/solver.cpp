@@ -15,11 +15,11 @@ namespace
 	size_t CalculateCandidateCount(const Sudoku& sudoku, const size_t i, const size_t j, NumType& targetNum)
 	{
 		size_t count = 0;
-		for (NumType num = 1; num <= NUM_SIZE; num++)
+		for (NumType num = 1; num <= NUM_SIZE; ++num)
 		{
 			if (sudoku.SatisfyConstraints(i, j, num))
 			{
-				count++;
+				++count;
 				targetNum = num;
 			}
 		}
@@ -32,7 +32,7 @@ namespace
 		while (!checkOver)
 		{
 			checkOver = true;
-			for (const size_t n = spaces.size(); pos < n; pos++)
+			for (const size_t n = spaces.size(); pos < n; ++pos)
 			{
 				auto&& [i, j] = spaces[pos];
 				if (sudoku(i, j))
@@ -57,7 +57,7 @@ namespace
 
 	void RestoreSpaces(Sudoku& sudoku, const std::vector<Position>& spaces, size_t pos)
 	{
-		for (const size_t n = spaces.size(); pos < n; pos++)
+		for (const size_t n = spaces.size(); pos < n; ++pos)
 		{
 			if (auto&& [i, j] = spaces[pos];
 				sudoku(i, j))
@@ -158,7 +158,7 @@ bool Solver::Solve(Sudoku& sudoku)
 	auto solved = std::make_shared<std::atomic<bool>>(false);
 
 	std::vector<std::pair<std::future<bool>, std::shared_ptr<Sudoku>>> results;
-	for (NumType num = 1; num <= NUM_SIZE; num++)
+	for (NumType num = 1; num <= NUM_SIZE; ++num)
 	{
 		if (!sudoku.SatisfyConstraints(i, j, num))
 		{
