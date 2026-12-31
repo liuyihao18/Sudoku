@@ -92,7 +92,8 @@ namespace
 				continue;
 			}
 			sudoku.AddNum(i, j, num);
-			if (CheckOnce(sudoku, spaces, pos + 1) && Dfs(sudoku, spaces, pos + 1, solved))
+			if (CheckOnce(sudoku, spaces, pos + 1) 
+				&& Dfs(sudoku, spaces, pos + 1, solved))
 			{
 				return true;
 			}
