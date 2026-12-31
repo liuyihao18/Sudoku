@@ -8,10 +8,6 @@
 
 namespace
 {
-	constexpr bool ENABLE_MAX_START = false;
-	constexpr bool ENABLE_RANDOM_START = false;
-	constexpr bool ENABLE_RANDOM_SHUFFLE_NUMBERS = false;
-
 	size_t CalculateCandidateCount(const Sudoku& sudoku, const size_t i, const size_t j, NumType& targetNum)
 	{
 		size_t count = 0;
@@ -89,13 +85,6 @@ namespace
 		std::array<NumType, 9> numbers;
 		std::ranges::iota(numbers, 1);
 
-		if constexpr (ENABLE_RANDOM_SHUFFLE_NUMBERS)
-		{
-			std::random_device rd{};
-			std::mt19937 g(rd());
-			std::ranges::shuffle(numbers, g);
-		}
-
 		for (const NumType num : numbers)
 		{
 			if (!sudoku.SatisfyConstraints(i, j, num))
@@ -127,34 +116,7 @@ bool Solver::Solve(Sudoku& sudoku)
 		return true;
 	}
 
-	std::vector<size_t> indexes(spaces.size());
-	std::ranges::iota(indexes, 0);
-
-	if constexpr (ENABLE_MAX_START)
-	{
-		std::vector<size_t> candidateCounts(spaces.size());
-		std::ranges::transform(
-			spaces, std::begin(candidateCounts),
-			[&sudoku](const Position& p)
-			{
-				auto&& [i, j] = p;
-				NumType null;
-				return CalculateCandidateCount(sudoku, i, j, null);
-			});
-
-		std::ranges::sort(indexes, [&candidateCounts](const size_t i1, const size_t i2)
-			{
-				return candidateCounts[i1] > candidateCounts[i2];
-			});
-	}
-	else if constexpr (ENABLE_RANDOM_START)
-	{
-		std::random_device rd{};
-		std::mt19937 g(rd());
-		std::ranges::shuffle(indexes, g);
-	}
-
-	auto&& [i, j] = spaces[indexes[0]];
+	auto&& [i, j] = spaces[0];
 	auto solved = std::make_shared<std::atomic<bool>>(false);
 
 	std::vector<std::pair<std::future<bool>, std::shared_ptr<Sudoku>>> results;
