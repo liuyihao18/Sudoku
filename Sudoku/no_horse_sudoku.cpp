@@ -37,13 +37,13 @@ std::string_view NoHorseSudoku::GetName() const
 	return NAME;
 }
 
-void NoHorseSudoku::InitializeConstraints()
+void NoHorseSudoku::AddExtraConstraints()
 {
 	for (size_t i = 0; i < ROW_SIZE; i++)
 	{
 		for (size_t j = 0; j < COL_SIZE; j++)
 		{
-			AddConstraint(i, j, [i, j](const Sudoku& sudoku, const NumType num)
+			AddExtraConstraint(i, j, [i, j](const Sudoku& sudoku, const NumType num)
 			{
 				bool result = true;
 				for (const auto& [deltaI, deltaJ] : DIRECTIONS)

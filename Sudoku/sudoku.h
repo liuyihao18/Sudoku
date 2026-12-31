@@ -13,7 +13,7 @@ public:
 	Sudoku& operator=(Sudoku&&) = default;
 
 	[[nodiscard]] virtual std::string_view GetName() const;
-	virtual void InitializeConstraints();
+	void InitializeExtraConstraints();
 
 	[[nodiscard]] std::vector<Position> GetSpaces() const;
 	[[nodiscard]] bool SatisfyConstraints(size_t i, size_t j, NumType num) const;
@@ -51,11 +51,11 @@ public:
 	friend std::ostream& operator<<(std::ostream& out, const Sudoku& sudoku);
 
 protected:
-	template <typename Func>
-	void AddConstraint(size_t i, size_t j, Func&& func);
-
+	void AddExtraConstraint(size_t i, size_t j, ConstraintType&& func);
+	
+	virtual void AddExtraConstraints();
 	virtual void ReadExtraConstraints(std::istream& in);
-	virtual void CheckRead() const;
+	virtual void CheckExtraConstraints() const;
 
 private:
 	BoardType Board{};
@@ -110,9 +110,3 @@ private:
 		SquareNumbers[SquareK(i, j)] &= ~(1 << Board[K(i, j)]);
 	}
 };
-
-template <typename Func>
-void Sudoku::AddConstraint(const size_t i, const size_t j, Func&& func)
-{
-	ExtraConstraints[K(i, j)].emplace_back(std::forward<Func>(func));
-}

@@ -72,17 +72,17 @@ std::string_view ComparisonSudoku::GetName() const
 	return NAME;
 }
 
-void ComparisonSudoku::InitializeConstraints()
+void ComparisonSudoku::AddExtraConstraints()
 {
 	for (auto&& [p1, p2] : Comparisons)
 	{
 		auto&& [i1, j1] = p1;
 		auto&& [i2, j2] = p2;
-		AddConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
+		AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
 		{
 			return sudoku(i2, j2) == 0 || num < sudoku(i2, j2);
 		});
-		AddConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
+		AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
 		{
 			return sudoku(i1, j1) == 0 || sudoku(i1, j1) < num;
 		});

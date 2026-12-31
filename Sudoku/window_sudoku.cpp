@@ -27,7 +27,7 @@ std::string_view WindowSudoku::GetName() const
 	return NAME;
 }
 
-void WindowSudoku::InitializeConstraints()
+void WindowSudoku::AddExtraConstraints()
 {
 	for (auto&& [p1, p2] : Windows)
 	{
@@ -38,7 +38,7 @@ void WindowSudoku::InitializeConstraints()
 		{
 			for (size_t j = j1; j <= j2; j++)
 			{
-				AddConstraint(i, j, [i1, j1,i2,j2](const Sudoku& sudoku, const NumType num)
+				AddExtraConstraint(i, j, [i1, j1,i2,j2](const Sudoku& sudoku, const NumType num)
 				{
 					for (size_t ii = i1; ii <= i2; ii++)
 					{
@@ -81,7 +81,7 @@ void WindowSudoku::ReadExtraConstraints(std::istream& in)
 	}
 }
 
-void WindowSudoku::CheckRead() const
+void WindowSudoku::CheckExtraConstraints() const
 {
 	auto CheckWindow = [](const Position& p1, const Position& p2)
 	{

@@ -8,9 +8,9 @@ class OddEvenSudoku final : public Sudoku
 
 public:
 	std::string_view GetName() const override;
-	void InitializeConstraints() override;
 
 protected:
+	void AddExtraConstraints() override;
 	void ReadExtraConstraints(std::istream& in) override;
 
 private:

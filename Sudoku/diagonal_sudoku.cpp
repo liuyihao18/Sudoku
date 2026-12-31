@@ -26,12 +26,12 @@ std::string_view DiagonalSudoku::GetName() const
 	return NAME;
 }
 
-void DiagonalSudoku::InitializeConstraints()
+void DiagonalSudoku::AddExtraConstraints()
 {
 	for (size_t i = 0; i < ROW_SIZE; i++)
 	{
 		const size_t j = i;
-		AddConstraint(i, j, [](const Sudoku& sudoku, const NumType num)
+		AddExtraConstraint(i, j, [](const Sudoku& sudoku, const NumType num)
 		{
 			for (size_t ii = 0; ii < ROW_SIZE; ii++)
 			{
@@ -47,7 +47,7 @@ void DiagonalSudoku::InitializeConstraints()
 	for (size_t i = 0; i < ROW_SIZE; i++)
 	{
 		const size_t j = COL_SIZE - i - 1;
-		AddConstraint(i, j, [](const Sudoku& sudoku, const NumType num)
+		AddExtraConstraint(i, j, [](const Sudoku& sudoku, const NumType num)
 		{
 			for (size_t ii = 0; ii < ROW_SIZE; ii++)
 			{

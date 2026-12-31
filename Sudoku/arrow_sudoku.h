@@ -10,11 +10,11 @@ class ArrowSudoku final : public Sudoku
 
 public:
 	std::string_view GetName() const override;
-	void InitializeConstraints() override;
 
 protected:
+	void AddExtraConstraints() override;
 	void ReadExtraConstraints(std::istream& in) override;
-	void CheckRead() const override;
+	void CheckExtraConstraints() const override;
 
 private:
 	std::vector<Arrow> Arrows;

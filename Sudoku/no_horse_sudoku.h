@@ -8,5 +8,7 @@ class NoHorseSudoku final : public Sudoku
 
 public:
 	std::string_view GetName() const override;
-	void InitializeConstraints() override;
+
+protected:
+	void AddExtraConstraints() override;
 };

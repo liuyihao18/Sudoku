@@ -55,8 +55,10 @@ std::string_view SmallKillerSudoku::GetName() const
 	return NAME;
 }
 
-void SmallKillerSudoku::InitializeConstraints()
+void SmallKillerSudoku::AddExtraConstraints()
 {
+	Killers.clear();
+
 	auto transformKiller = [this](const std::vector<NumType>& SmallKiller, bool main, bool revert)
 	{
 		for (size_t i = 0, n = SmallKiller.size(); i < n; i++)
@@ -75,12 +77,13 @@ void SmallKillerSudoku::InitializeConstraints()
 			Killers.emplace_back(std::move(killer));
 		}
 	};
+
 	transformKiller(NorthwestSmallKiller, true, false);
 	transformKiller(NortheastSmallKiller, false, true);
 	transformKiller(SoutheastSmallKiller, true, true);
 	transformKiller(SouthwestSmallKiller, false, false);
 	
-	KillerSudoku::InitializeConstraints();
+	KillerSudoku::AddExtraConstraints();
 }
 
 void SmallKillerSudoku::ReadExtraConstraints(std::istream& in)
@@ -109,7 +112,7 @@ void SmallKillerSudoku::ReadExtraConstraints(std::istream& in)
 	}
 }
 
-void SmallKillerSudoku::CheckRead() const
+void SmallKillerSudoku::CheckExtraConstraints() const
 {
 	auto CheckSmallKiller = [](const std::vector<NumType>& SmallKiller)
 	{

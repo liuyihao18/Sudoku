@@ -24,8 +24,6 @@ namespace
 		std::shared_ptr<Sudoku> sudoku = Registry::GetInstance().CreateSudoku(static_cast<SudokuType>(type));
 
 		in >> *sudoku;
-		sudoku->InitializeConstraints();
-
 		return sudoku;
 	}
 }

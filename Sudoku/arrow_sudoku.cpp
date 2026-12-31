@@ -28,13 +28,13 @@ std::string_view ArrowSudoku::GetName() const
 	return NAME;
 }
 
-void ArrowSudoku::InitializeConstraints()
+void ArrowSudoku::AddExtraConstraints()
 {
 	for (const Arrow& arrow : Arrows)
 	{
 		for (auto&& [i, j] : arrow)
 		{
-			AddConstraint(i, j, [arrow, i, j](const Sudoku& sudoku, const NumType num)
+			AddExtraConstraint(i, j, [arrow, i, j](const Sudoku& sudoku, const NumType num)
 			{
 				bool isStart = false;
 				NumType sum = 0;
@@ -90,7 +90,7 @@ void ArrowSudoku::ReadExtraConstraints(std::istream& in)
 	}
 }
 
-void ArrowSudoku::CheckRead() const
+void ArrowSudoku::CheckExtraConstraints() const
 {
 	for (const Arrow& arrow : Arrows)
 	{

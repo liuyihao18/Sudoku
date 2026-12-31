@@ -28,13 +28,13 @@ std::string_view KillerSudoku::GetName() const
 	return NAME;
 }
 
-void KillerSudoku::InitializeConstraints()
+void KillerSudoku::AddExtraConstraints()
 {
 	for (const Killer& killer : Killers)
 	{
 		for (auto&& [i, j] : killer.Positions)
 		{
-			AddConstraint(i, j, [killer, i, j](const Sudoku& sudoku, const NumType num)
+			AddExtraConstraint(i, j, [killer, i, j](const Sudoku& sudoku, const NumType num)
 			{
 				bool hasZero = false;
 				NumType temp = 0;
@@ -72,7 +72,7 @@ void KillerSudoku::ReadExtraConstraints(std::istream& in)
 	}
 }
 
-void KillerSudoku::CheckRead() const
+void KillerSudoku::CheckExtraConstraints() const
 {
 	for (const Killer& killer : Killers)
 	{

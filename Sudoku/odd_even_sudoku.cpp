@@ -27,18 +27,18 @@ std::string_view OddEvenSudoku::GetName() const
 	return NAME;
 }
 
-void OddEvenSudoku::InitializeConstraints()
+void OddEvenSudoku::AddExtraConstraints()
 {
 	for (auto&& [i, j] : Odd)
 	{
-		AddConstraint(i, j, [](const Sudoku&, const NumType num)
+		AddExtraConstraint(i, j, [](const Sudoku&, const NumType num)
 		{
 			return num & 1;
 		});
 	}
 	for (auto&& [i, j] : Even)
 	{
-		AddConstraint(i, j, [](const Sudoku&, const NumType num)
+		AddExtraConstraint(i, j, [](const Sudoku&, const NumType num)
 		{
 			return !(num & 1);
 		});
