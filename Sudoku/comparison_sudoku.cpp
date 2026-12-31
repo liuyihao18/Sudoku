@@ -72,23 +72,6 @@ std::string_view ComparisonSudoku::GetName() const
 	return NAME;
 }
 
-void ComparisonSudoku::AddExtraConstraints()
-{
-	for (auto&& [p1, p2] : Comparisons)
-	{
-		auto&& [i1, j1] = p1;
-		auto&& [i2, j2] = p2;
-		AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
-		{
-			return sudoku(i2, j2) == 0 || num < sudoku(i2, j2);
-		});
-		AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
-		{
-			return sudoku(i1, j1) == 0 || sudoku(i1, j1) < num;
-		});
-	}
-}
-
 void ComparisonSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
@@ -109,4 +92,21 @@ void ComparisonSudoku::ReadExtraConstraints(std::istream& in)
 
 	TranslateComparisons<true>(rowComparisonMatrix, Comparisons);
 	TranslateComparisons<false>(colComparisonMatrix, Comparisons);
+}
+
+void ComparisonSudoku::InitExtraConstraints()
+{
+	for (auto&& [p1, p2] : Comparisons)
+	{
+		auto&& [i1, j1] = p1;
+		auto&& [i2, j2] = p2;
+		AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
+		{
+			return sudoku(i2, j2) == 0 || num < sudoku(i2, j2);
+		});
+		AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
+		{
+			return sudoku(i1, j1) == 0 || sudoku(i1, j1) < num;
+		});
+	}
 }

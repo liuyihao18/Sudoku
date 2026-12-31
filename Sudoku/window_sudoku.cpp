@@ -27,36 +27,6 @@ std::string_view WindowSudoku::GetName() const
 	return NAME;
 }
 
-void WindowSudoku::AddExtraConstraints()
-{
-	for (auto&& [p1, p2] : Windows)
-	{
-		auto&& [i1, j1] = p1;
-		auto&& [i2, j2] = p2;
-
-		for (size_t i = i1; i <= i2; i++)
-		{
-			for (size_t j = j1; j <= j2; j++)
-			{
-				AddExtraConstraint(i, j, [i1, j1,i2,j2](const Sudoku& sudoku, const NumType num)
-				{
-					for (size_t ii = i1; ii <= i2; ii++)
-					{
-						for (size_t jj = j1; jj <= j2; jj++)
-						{
-							if (num == sudoku(ii, jj))
-							{
-								return false;
-							}
-						}
-					}
-					return true;
-				});
-			}
-		}
-	}
-}
-
 void WindowSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
@@ -99,5 +69,35 @@ void WindowSudoku::CheckExtraConstraints() const
 	for (auto&& [p1, p2] : Windows)
 	{
 		CheckWindow(p1, p2);
+	}
+}
+
+void WindowSudoku::InitExtraConstraints()
+{
+	for (auto&& [p1, p2] : Windows)
+	{
+		auto&& [i1, j1] = p1;
+		auto&& [i2, j2] = p2;
+
+		for (size_t i = i1; i <= i2; i++)
+		{
+			for (size_t j = j1; j <= j2; j++)
+			{
+				AddExtraConstraint(i, j, [i1, j1, i2, j2](const Sudoku& sudoku, const NumType num)
+				{
+					for (size_t ii = i1; ii <= i2; ii++)
+					{
+						for (size_t jj = j1; jj <= j2; jj++)
+						{
+							if (num == sudoku(ii, jj))
+							{
+								return false;
+							}
+						}
+					}
+					return true;
+				});
+			}
+		}
 	}
 }

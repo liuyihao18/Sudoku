@@ -7,16 +7,6 @@ std::string_view Sudoku::GetName() const
 	return "数独"sv;
 }
 
-void Sudoku::InitializeExtraConstraints()
-{
-	for (auto&& ExtraConstraint : ExtraConstraints)
-	{
-		ExtraConstraint.clear();
-	}
-
-	AddExtraConstraints();
-}
-
 std::vector<Position> Sudoku::GetSpaces() const
 {
 	std::vector<Position> spaces;
@@ -57,7 +47,9 @@ void Sudoku::Read(std::istream& in)
 	
 	ReadExtraConstraints(in);
 	CheckExtraConstraints();
-	InitializeExtraConstraints();
+
+	ResetExtraConstraints();
+	InitExtraConstraints();
 }
 
 void Sudoku::Print(std::ostream& out) const
@@ -75,21 +67,29 @@ void Sudoku::Print(std::ostream& out) const
 	out << os.str();
 }
 
-void Sudoku::AddExtraConstraint(const size_t i, const size_t j, ConstraintType&& func)
-{
-	ExtraConstraints[K(i, j)].emplace_back(std::move(func));
-}
-
-void Sudoku::AddExtraConstraints()
-{
-}
-
 void Sudoku::ReadExtraConstraints(std::istream& in)
 {
 }
 
 void Sudoku::CheckExtraConstraints() const
 {
+}
+
+void Sudoku::InitExtraConstraints()
+{
+}
+
+void Sudoku::ResetExtraConstraints()
+{
+	for (auto&& ExtraConstraint : ExtraConstraints)
+	{
+		ExtraConstraint.clear();
+	}
+}
+
+void Sudoku::AddExtraConstraint(const size_t i, const size_t j, ConstraintType&& func)
+{
+	ExtraConstraints[K(i, j)].emplace_back(std::move(func));
 }
 
 std::istream& operator>>(std::istream& in, Sudoku& sudoku)

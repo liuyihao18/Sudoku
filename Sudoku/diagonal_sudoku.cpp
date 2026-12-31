@@ -26,7 +26,7 @@ std::string_view DiagonalSudoku::GetName() const
 	return NAME;
 }
 
-void DiagonalSudoku::AddExtraConstraints()
+void DiagonalSudoku::InitExtraConstraints()
 {
 	for (size_t i = 0; i < ROW_SIZE; i++)
 	{

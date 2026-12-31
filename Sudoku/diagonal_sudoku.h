@@ -10,5 +10,5 @@ public:
 	std::string_view GetName() const override;
 
 protected:
-	void AddExtraConstraints() override;
+	void InitExtraConstraints() override;
 };

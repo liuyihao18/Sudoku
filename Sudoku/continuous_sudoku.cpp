@@ -28,23 +28,6 @@ std::string_view ContinuousSudoku::GetName() const
 	return NAME;
 }
 
-void ContinuousSudoku::AddExtraConstraints()
-{
-	for (auto&& [p1, p2] : ContinuousPositions)
-	{
-		auto&& [i1, j1] = p1;
-		auto&& [i2, j2] = p2;
-		AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
-		{
-			return !sudoku(i2, j2) || sudoku(i2, j2) - num == 1 || num - sudoku(i2, j2) == 1;
-		});
-		AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
-		{
-			return !sudoku(i1, j1) || sudoku(i1, j1) - num == 1 || num - sudoku(i1, j1) == 1;
-		});
-	}
-}
-
 void ContinuousSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
@@ -77,5 +60,22 @@ void ContinuousSudoku::CheckExtraConstraints() const
 	for (auto&& [p1, p2] : ContinuousPositions)
 	{
 		Utils::CheckContinuous(p1, p2, 1, NAME);
+	}
+}
+
+void ContinuousSudoku::InitExtraConstraints()
+{
+	for (auto&& [p1, p2] : ContinuousPositions)
+	{
+		auto&& [i1, j1] = p1;
+		auto&& [i2, j2] = p2;
+		AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
+		{
+			return !sudoku(i2, j2) || sudoku(i2, j2) - num == 1 || num - sudoku(i2, j2) == 1;
+		});
+		AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
+		{
+			return !sudoku(i1, j1) || sudoku(i1, j1) - num == 1 || num - sudoku(i1, j1) == 1;
+		});
 	}
 }

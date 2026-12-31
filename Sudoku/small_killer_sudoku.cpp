@@ -55,37 +55,6 @@ std::string_view SmallKillerSudoku::GetName() const
 	return NAME;
 }
 
-void SmallKillerSudoku::AddExtraConstraints()
-{
-	Killers.clear();
-
-	auto transformKiller = [this](const std::vector<NumType>& SmallKiller, bool main, bool revert)
-	{
-		for (size_t i = 0, n = SmallKiller.size(); i < n; i++)
-		{
-			const NumType Sum = SmallKiller[i];
-			if (Sum <= 0)
-			{
-				continue;
-			}
-			int32_t offset = revert ? -static_cast<int32_t>(i) : static_cast<int32_t>(i);
-			Killer killer =
-			{
-				.Sum = Sum,
-				.Positions = main ? GetMainDiagonal(offset) : GetAntiDiagonal(offset)
-			};
-			Killers.emplace_back(std::move(killer));
-		}
-	};
-
-	transformKiller(NorthwestSmallKiller, true, false);
-	transformKiller(NortheastSmallKiller, false, true);
-	transformKiller(SoutheastSmallKiller, true, true);
-	transformKiller(SouthwestSmallKiller, false, false);
-	
-	KillerSudoku::AddExtraConstraints();
-}
-
 void SmallKillerSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
@@ -130,4 +99,35 @@ void SmallKillerSudoku::CheckExtraConstraints() const
 	CheckSmallKiller(NortheastSmallKiller);
 	CheckSmallKiller(SoutheastSmallKiller);
 	CheckSmallKiller(SouthwestSmallKiller);
+}
+
+void SmallKillerSudoku::InitExtraConstraints()
+{
+	Killers.clear();
+
+	auto transformKiller = [this](const std::vector<NumType>& SmallKiller, bool main, bool revert)
+	{
+		for (size_t i = 0, n = SmallKiller.size(); i < n; i++)
+		{
+			const NumType Sum = SmallKiller[i];
+			if (Sum <= 0)
+			{
+				continue;
+			}
+			int32_t offset = revert ? -static_cast<int32_t>(i) : static_cast<int32_t>(i);
+			Killer killer =
+			{
+				.Sum = Sum,
+				.Positions = main ? GetMainDiagonal(offset) : GetAntiDiagonal(offset)
+			};
+			Killers.emplace_back(std::move(killer));
+		}
+	};
+
+	transformKiller(NorthwestSmallKiller, true, false);
+	transformKiller(NortheastSmallKiller, false, true);
+	transformKiller(SoutheastSmallKiller, true, true);
+	transformKiller(SouthwestSmallKiller, false, false);
+
+	KillerSudoku::InitExtraConstraints();
 }

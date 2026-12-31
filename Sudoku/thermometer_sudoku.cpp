@@ -28,27 +28,6 @@ std::string_view ThermometerSudoku::GetName() const
 	return NAME;
 }
 
-void ThermometerSudoku::AddExtraConstraints()
-{
-	for (const Thermometer& thermometer : Thermometers)
-	{
-		const size_t n = thermometer.size();
-		for (size_t m = 0; m + 1 < n; m++)
-		{
-			auto&& [i1, j1] = thermometer[m];
-			auto&& [i2, j2] = thermometer[m + 1];
-			AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
-			{
-				return !sudoku(i2, j2) || num < sudoku(i2, j2);
-			});
-			AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
-			{
-				return !sudoku(i1, j1) || sudoku(i1, j1) < num;
-			});
-		}
-	}
-}
-
 void ThermometerSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
@@ -74,5 +53,26 @@ void ThermometerSudoku::CheckExtraConstraints() const
 	for (const Thermometer& thermometer : Thermometers)
 	{
 		Utils::CheckContinuous(thermometer, 2, NAME);
+	}
+}
+
+void ThermometerSudoku::InitExtraConstraints()
+{
+	for (const Thermometer& thermometer : Thermometers)
+	{
+		const size_t n = thermometer.size();
+		for (size_t m = 0; m + 1 < n; m++)
+		{
+			auto&& [i1, j1] = thermometer[m];
+			auto&& [i2, j2] = thermometer[m + 1];
+			AddExtraConstraint(i1, j1, [i2, j2](const Sudoku& sudoku, const NumType num)
+			{
+				return !sudoku(i2, j2) || num < sudoku(i2, j2);
+			});
+			AddExtraConstraint(i2, j2, [i1, j1](const Sudoku& sudoku, const NumType num)
+			{
+				return !sudoku(i1, j1) || sudoku(i1, j1) < num;
+			});
+		}
 	}
 }

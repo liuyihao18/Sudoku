@@ -37,7 +37,7 @@ std::string_view NoHorseSudoku::GetName() const
 	return NAME;
 }
 
-void NoHorseSudoku::AddExtraConstraints()
+void NoHorseSudoku::InitExtraConstraints()
 {
 	for (size_t i = 0; i < ROW_SIZE; i++)
 	{

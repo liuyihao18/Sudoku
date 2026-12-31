@@ -28,7 +28,35 @@ std::string_view ArrowSudoku::GetName() const
 	return NAME;
 }
 
-void ArrowSudoku::AddExtraConstraints()
+void ArrowSudoku::ReadExtraConstraints(std::istream& in)
+{
+	/**
+	 * 箭头数独额外约束输入格式：
+	 *   - 每一行一个箭头，第一个元素是箭头起点
+	 *   - x1 y1 x2 y2 x3 y3 ...
+	 *   - 满足 Board(x1, y1) = Board(x2, y2) + Board(x3, y3) + ...
+	 */
+	Arrows.clear();
+	std::string line;
+	while (std::getline(in, line))
+	{
+		if (Arrow arrow;
+			IO::ParseLine(line, arrow, NAME))
+		{
+			Arrows.emplace_back(std::move(arrow));
+		}
+	}
+}
+
+void ArrowSudoku::CheckExtraConstraints() const
+{
+	for (const Arrow& arrow : Arrows)
+	{
+		Utils::CheckContinuous(arrow, 2, NAME);
+	}
+}
+
+void ArrowSudoku::InitExtraConstraints()
 {
 	for (const Arrow& arrow : Arrows)
 	{
@@ -64,37 +92,9 @@ void ArrowSudoku::AddExtraConstraints()
 				}
 
 				return isStart
-					       ? (hasZero ? temp < sum : temp == sum)
-					       : sum == 0 || (hasZero ? temp + num < sum : temp + num == sum);
+					? (hasZero ? temp < sum : temp == sum)
+					: sum == 0 || (hasZero ? temp + num < sum : temp + num == sum);
 			});
 		}
-	}
-}
-
-void ArrowSudoku::ReadExtraConstraints(std::istream& in)
-{
-	/**
-	 * 箭头数独额外约束输入格式：
-	 *   - 每一行一个箭头，第一个元素是箭头起点
-	 *   - x1 y1 x2 y2 x3 y3 ...
-	 *   - 满足 Board(x1, y1) = Board(x2, y2) + Board(x3, y3) + ...
-	 */
-	Arrows.clear();
-	std::string line;
-	while (std::getline(in, line))
-	{
-		if (Arrow arrow;
-			IO::ParseLine(line, arrow, NAME))
-		{
-			Arrows.emplace_back(std::move(arrow));
-		}
-	}
-}
-
-void ArrowSudoku::CheckExtraConstraints() const
-{
-	for (const Arrow& arrow : Arrows)
-	{
-		Utils::CheckContinuous(arrow, 2, NAME);
 	}
 }

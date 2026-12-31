@@ -28,31 +28,6 @@ std::string_view KillerSudoku::GetName() const
 	return NAME;
 }
 
-void KillerSudoku::AddExtraConstraints()
-{
-	for (const Killer& killer : Killers)
-	{
-		for (auto&& [i, j] : killer.Positions)
-		{
-			AddExtraConstraint(i, j, [killer, i, j](const Sudoku& sudoku, const NumType num)
-			{
-				bool hasZero = false;
-				NumType temp = 0;
-				for (auto&& [ii, jj] : killer.Positions)
-				{
-					if (ii == i && jj == j)
-					{
-						continue;
-					}
-					hasZero |= sudoku(ii, jj) == 0;
-					temp += sudoku(ii, jj);
-				}
-				return hasZero ? temp + num < killer.Sum : temp + num == killer.Sum;
-			});
-		}
-	}
-}
-
 void KillerSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
@@ -78,5 +53,30 @@ void KillerSudoku::CheckExtraConstraints() const
 	for (const Killer& killer : Killers)
 	{
 		Utils::CheckAreaContinuous(killer.Positions);
+	}
+}
+
+void KillerSudoku::InitExtraConstraints()
+{
+	for (const Killer& killer : Killers)
+	{
+		for (auto&& [i, j] : killer.Positions)
+		{
+			AddExtraConstraint(i, j, [killer, i, j](const Sudoku& sudoku, const NumType num)
+			{
+				bool hasZero = false;
+				NumType temp = 0;
+				for (auto&& [ii, jj] : killer.Positions)
+				{
+					if (ii == i && jj == j)
+					{
+						continue;
+					}
+					hasZero |= sudoku(ii, jj) == 0;
+					temp += sudoku(ii, jj);
+				}
+				return hasZero ? temp + num < killer.Sum : temp + num == killer.Sum;
+			});
+		}
 	}
 }
