@@ -82,10 +82,7 @@ namespace
 			return Dfs(sudoku, spaces, pos + 1, solved);
 		}
 
-		std::array<NumType, 9> numbers;
-		std::ranges::iota(numbers, 1);
-
-		for (const NumType num : numbers)
+		for (NumType num = 1; num <= NUM_SIZE; ++num)
 		{
 			if (!sudoku.SatisfyConstraints(i, j, num))
 			{
