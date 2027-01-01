@@ -18,8 +18,8 @@ namespace
 			[] {
 				return std::make_shared<SandwichSudoku>();
 			},
-		},
-		"sandwich/"s
+		} // ,
+		  // "sandwich/"s
 	);
 }
 
