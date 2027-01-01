@@ -34,9 +34,9 @@ void SolveSudoku(const std::filesystem::path& path)
 	if (!std::filesystem::exists(path))
 	{
 		os.str(""s);
-		os << "Path Not Found: "sv << path << '\n';
+		os << "Path Not Found: "sv << path << "\n\n";
 		std::cerr << os.str();
-		throw std::runtime_error(os.str());
+		return;
 	}
 	os.str(""s);
 	os << "文件: "sv << path << '\n';
@@ -45,26 +45,17 @@ void SolveSudoku(const std::filesystem::path& path)
 #elif NDEBUG
 	os << "模式: Release"sv << '\n';
 #endif
-	std::cout << os.str();
 	std::ifstream is(path);
 	auto start = std::chrono::system_clock::now();
 	auto sudoku = ReadSudoku(is);
 	Solver::Solve(*sudoku);
 	auto end = std::chrono::system_clock::now();
 	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
-	os.str(""s);
 	os << "用时: "sv << duration << "\n\n";
+	os << *sudoku << '\n';
 	std::cout << os.str();
-	std::cout << *sudoku << '\n';
 	std::ofstream log(LOG_PATH, std::ios::app);
-	log << "文件: "sv << path << '\n';
-#ifdef _DEBUG
-	log << "模式: Debug\n"sv;
-#elif NDEBUG
-	log << "模式: Release\n"sv;
-#endif
-	log << "用时: "sv << duration << "\n\n";
-	log << *sudoku << '\n';
+	log << os.str();
 }
 
 int main(const int argc, char **argv)
