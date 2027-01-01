@@ -70,18 +70,20 @@ bool Utils::SatisfySumConstraints(const Sudoku& sudoku, const std::span<const Po
 		return true;
 	}
 
-	bool hasZero = false;
+	NumType zeroCount = 0;
 	NumType temp = 0;
 	for (auto&& [ii, jj] : positions)
 	{
 		if (ii == i && jj == j)
 		{
-			hasZero |= num == 0;
+			zeroCount += num == 0;
 			temp += num;
 			continue;
 		}
-		hasZero |= sudoku(ii, jj) == 0;
+		zeroCount += sudoku(ii, jj) == 0;
 		temp += sudoku(ii, jj);
 	}
-	return hasZero ? temp < sum : temp == sum;
+	return zeroCount
+		? sum - temp >= zeroCount && sum - temp <= 9 * zeroCount
+		: temp == sum;
 }
