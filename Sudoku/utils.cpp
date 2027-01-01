@@ -2,6 +2,8 @@
 
 #include "utils.h"
 
+#include "sudoku.h"
+
 namespace
 {
 	size_t Distance(const Position& p1, const Position& p2)
@@ -25,7 +27,7 @@ void Utils::CheckContinuous(const Position& p1, const Position& p2, const size_t
 	}
 }
 
-void Utils::CheckContinuous(const std::vector<Position>& positions, const size_t minDistance,
+void Utils::CheckContinuous(const std::span<const Position> positions, const size_t minDistance,
 							const std::string_view sudokuName)
 {
 	for (size_t i = 0, n = positions.size(); i + 1 < n; ++i)
@@ -34,7 +36,7 @@ void Utils::CheckContinuous(const std::vector<Position>& positions, const size_t
 	}
 }
 
-void Utils::CheckAreaContinuous(const std::vector<Position>& positions, size_t threshold,
+void Utils::CheckAreaContinuous(const std::span<const Position> positions, size_t threshold,
 								const std::string_view sudokuName)
 {
 	for (size_t i = 0, n = positions.size(); i < n; ++i)
@@ -58,4 +60,28 @@ void Utils::CheckAreaContinuous(const std::vector<Position>& positions, size_t t
 			throw std::runtime_error(os.str());
 		}
 	}
+}
+
+bool Utils::SatisfySumConstraints(const Sudoku& sudoku, const std::span<const Position> positions, NumType sum,
+								  const size_t i, const size_t j, const NumType num)
+{
+	if (sum == 0) 
+	{
+		return true;
+	}
+
+	bool hasZero = false;
+	NumType temp = 0;
+	for (auto&& [ii, jj] : positions)
+	{
+		if (ii == i && jj == j)
+		{
+			hasZero |= num == 0;
+			temp += num;
+			continue;
+		}
+		hasZero |= sudoku(ii, jj) == 0;
+		temp += sudoku(ii, jj);
+	}
+	return hasZero ? temp < sum : temp == sum;
 }

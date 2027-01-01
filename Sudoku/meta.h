@@ -14,6 +14,7 @@ enum class SudokuType : std::uint8_t
 	Arrow = 9,        // 箭头数独
 	Window = 10,      // 窗口数独
 	SmallKiller = 11, // 小杀手数独
+	Sandwich = 12,    // 三明治数独
 };
 
 struct SudokuMetaData

@@ -140,6 +140,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="odd_even_sudoku.cpp" />
     <ClCompile Include="registry.cpp" />
+    <ClCompile Include="sandwich_sudoku.cpp" />
     <ClCompile Include="small_killer_sudoku.cpp" />
     <ClCompile Include="solver.cpp" />
     <ClCompile Include="standard_sudoku.cpp" />
@@ -169,6 +170,7 @@
     <ClInclude Include="no_horse_sudoku.h" />
     <ClInclude Include="odd_even_sudoku.h" />
     <ClInclude Include="registry.h" />
+    <ClInclude Include="sandwich_sudoku.h" />
     <ClInclude Include="small_killer_sudoku.h" />
     <ClInclude Include="solver.h" />
     <ClInclude Include="standard_sudoku.h" />

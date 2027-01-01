@@ -81,6 +81,9 @@
     <ClCompile Include="small_killer_sudoku.cpp">
       <Filter>源文件\Sudoku</Filter>
     </ClCompile>
+    <ClCompile Include="sandwich_sudoku.cpp">
+      <Filter>源文件\Sudoku</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="sudoku.h">
@@ -144,6 +147,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="small_killer_sudoku.h">
+      <Filter>头文件\Sudoku</Filter>
+    </ClInclude>
+    <ClInclude Include="sandwich_sudoku.h">
       <Filter>头文件\Sudoku</Filter>
     </ClInclude>
   </ItemGroup>

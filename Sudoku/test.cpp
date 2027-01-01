@@ -6,6 +6,9 @@ void SolveSudoku(const std::filesystem::path& path);
 
 namespace
 {
+	constexpr bool TEST_ALL = true;
+	constexpr SudokuType TEST_SINGLE_TYPE = SudokuType::Sandwich;
+
 	const std::string TEST_DATA_PATH = "test_data/"s;
 
 	void TestSudoku(const std::string& dirName)
@@ -24,9 +27,16 @@ void TestAll()
 	const auto start = std::chrono::system_clock::now();
 	std::cout << "*** 开始批量测试 ***\n\n"sv;
 
-	for (const auto& path : Registry::GetInstance().GetAllTestDataPath())
+	if constexpr (TEST_ALL)
 	{
-		TestSudoku(path);
+		for (const auto& path : Registry::GetInstance().GetAllTestDataPath())
+		{
+			TestSudoku(path);
+		}
+	}
+	else
+	{
+		TestSudoku(Registry::GetInstance().GetTypeTestDataPath(TEST_SINGLE_TYPE));
 	}
 
 	const auto end = std::chrono::system_clock::now();

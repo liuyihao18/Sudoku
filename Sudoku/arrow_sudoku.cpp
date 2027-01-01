@@ -63,36 +63,19 @@ void ArrowSudoku::InitExtraConstraints()
 		{
 			AddExtraConstraint(i, j, [arrow, i, j](const Sudoku& sudoku, const NumType num)
 			{
-				bool isStart = false;
 				NumType sum = 0;
 				if (auto&& [startI, startJ] = arrow[0];
 					i == startI && j == startJ)
 				{
-					isStart = true;
 					sum = num;
 				}
 				else
 				{
-					isStart = false;
 					sum = sudoku(startI, startJ);
 				}
 
-				bool hasZero = false;
-				NumType temp = 0;
-				for (size_t index = 1, n = arrow.size(); index < n; ++index)
-				{
-					auto&& [ii, jj] = arrow[index];
-					if (ii == i && jj == j)
-					{
-						continue;
-					}
-					hasZero |= sudoku(ii, jj) == 0;
-					temp += sudoku(ii, jj);
-				}
-
-				return isStart
-					? (hasZero ? temp < sum : temp == sum)
-					: sum == 0 || (hasZero ? temp + num < sum : temp + num == sum);
+				std::span<const Position> positions(arrow.begin() + 1, arrow.end());
+				return Utils::SatisfySumConstraints(sudoku, positions, sum, i, j, num);
 			});
 		}
 	}

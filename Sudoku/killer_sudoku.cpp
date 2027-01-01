@@ -63,18 +63,7 @@ void KillerSudoku::InitExtraConstraints()
 		{
 			AddExtraConstraint(i, j, [killer, i, j](const Sudoku& sudoku, const NumType num)
 			{
-				bool hasZero = false;
-				NumType temp = 0;
-				for (auto&& [ii, jj] : killer.Positions)
-				{
-					if (ii == i && jj == j)
-					{
-						continue;
-					}
-					hasZero |= sudoku(ii, jj) == 0;
-					temp += sudoku(ii, jj);
-				}
-				return hasZero ? temp + num < killer.Sum : temp + num == killer.Sum;
+				return Utils::SatisfySumConstraints(sudoku, killer.Positions, killer.Sum, i, j, num);
 			});
 		}
 	}

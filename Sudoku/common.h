@@ -4,6 +4,8 @@ using NumType = int16_t;
 using Bitmap = uint16_t;
 using Position = std::pair<size_t, size_t>;
 
+constexpr size_t INDEX_NONE = -1;
+
 constexpr NumType NUM_SIZE = 9;
 constexpr size_t ROW_SIZE = 9;
 constexpr size_t COL_SIZE = 9;
@@ -46,7 +48,7 @@ inline std::istream& operator>>(std::istream& in, Position& p)
 	if (!(in >> p.second))
 	{
 		std::ostringstream os;
-		os << "- 输入错误：("sv << p.first << ", "sv << "?)\n";
+		os << "- 输入错误：("sv << p.first << ", "sv << "?)\n"sv;
 		throw std::runtime_error(os.str());
 	}
 	--p.first;

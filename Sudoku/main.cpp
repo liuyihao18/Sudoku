@@ -39,7 +39,7 @@ void SolveSudoku(const std::filesystem::path& path)
 #endif
 	if (!std::filesystem::exists(path))
 	{
-		os << "- 找不到文件: "sv << path << "\n\n";
+		os << "- 找不到文件: "sv << path << "\n\n"sv;
 		std::cout << os.str();
 		return;
 	}
@@ -51,7 +51,7 @@ void SolveSudoku(const std::filesystem::path& path)
 		Solver::Solve(*sudoku);
 		auto end = std::chrono::system_clock::now();
 		auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
-		os << "用时: "sv << duration << "\n\n";
+		os << "用时: "sv << duration << "\n\n"sv;
 		os << *sudoku << '\n';
 		std::cout << os.str();
 		std::ofstream log(LOG_PATH, std::ios::app);

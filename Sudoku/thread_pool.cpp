@@ -33,13 +33,13 @@ ThreadPool::ThreadPool(const size_t capacity)
 					}
 #ifdef _DEBUG
 					std::ostringstream os;
-					os << "* Worker "sv << i << " Start"sv << std::endl;
+					os << "* Worker "sv << i << " Start\n"sv;
 					std::cout << os.str();
 #endif
 					task();
 #ifdef _DEBUG
 					os.str("");
-					os << "* Worker "sv << i << " End"sv << std::endl;
+					os << "* Worker "sv << i << " End\n"sv;
 					std::cout << os.str();
 #endif
 				}
