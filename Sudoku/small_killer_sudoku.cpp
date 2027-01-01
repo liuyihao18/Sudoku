@@ -90,7 +90,6 @@ void SmallKillerSudoku::CheckExtraConstraints() const
 		{
 			std::ostringstream os;
 			os << "- "sv << NAME << "约束错误\n"sv;
-			std::cerr << os.str();
 			throw std::runtime_error(os.str());
 		}
 	};

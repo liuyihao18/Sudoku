@@ -24,7 +24,6 @@ std::shared_ptr<class Sudoku> Registry::CreateSudoku(SudokuType type)
 	{
 		std::ostringstream os;
 		os << "- Type "sv << static_cast<int32_t>(type) << " 未注册\n"sv;
-		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
 	return AllRegistrants.at(type).Constructor();
@@ -36,7 +35,6 @@ std::string Registry::GetTypeTestDataPath(SudokuType type) const
 	{
 		std::ostringstream os;
 		os << "- Type "sv << static_cast<int32_t>(type) << " 无数据集\n"sv;
-		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
 	return AllTestDataPath.at(type);

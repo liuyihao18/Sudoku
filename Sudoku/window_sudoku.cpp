@@ -43,7 +43,6 @@ void WindowSudoku::ReadExtraConstraints(std::istream& in)
 			{
 				std::ostringstream os;
 				os << "- "sv << NAME << "约束错误："sv << line << " 点数错误\n"sv;
-				std::cerr << os.str();
 				throw std::runtime_error(os.str());
 			}
 			Windows.emplace_back(positions[0], positions[1]);
@@ -61,7 +60,6 @@ void WindowSudoku::CheckExtraConstraints() const
 			std::ostringstream os;
 			os << "- "sv << NAME << "约束错误："sv
 				<< p1 << " -> "sv << p2 << "错误窗口\n"sv;
-			std::cerr << os.str();
 			throw std::runtime_error(os.str());
 		}
 	};

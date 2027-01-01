@@ -39,7 +39,16 @@ inline bool IsValidPosition(const Position& p)
 
 inline std::istream& operator>>(std::istream& in, Position& p)
 {
-	in >> p.first >> p.second;
+	if (!(in >> p.first))
+	{
+		return in;
+	}
+	if (!(in >> p.second))
+	{
+		std::ostringstream os;
+		os << "- 输入错误：("sv << p.first << ", "sv << "?)\n";
+		throw std::runtime_error(os.str());
+	}
 	--p.first;
 	--p.second;
 	return in;

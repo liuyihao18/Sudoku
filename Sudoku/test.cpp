@@ -6,7 +6,7 @@ void SolveSudoku(const std::filesystem::path& path);
 
 namespace
 {
-	constexpr std::string TEST_DATA_PATH = "test_data/"s;
+	const std::string TEST_DATA_PATH = "test_data/"s;
 
 	void TestSudoku(const std::string& dirName)
 	{

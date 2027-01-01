@@ -21,7 +21,6 @@ void Utils::CheckContinuous(const Position& p1, const Position& p2, const size_t
 		std::ostringstream os;
 		os << "- "sv << sudokuName << "约束错误："sv
 			<< p1 << " -> "sv << p2 << " 不连续\n"sv;
-		std::cerr << os.str();
 		throw std::runtime_error(os.str());
 	}
 }
@@ -56,7 +55,6 @@ void Utils::CheckAreaContinuous(const std::vector<Position>& positions, size_t t
 		{
 			std::ostringstream os;
 			os << "- "sv << sudokuName << "约束错误：区域不连续\n"sv;
-			std::cerr << os.str();
 			throw std::runtime_error(os.str());
 		}
 	}

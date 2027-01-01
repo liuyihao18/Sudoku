@@ -45,8 +45,7 @@ void ContinuousSudoku::ReadExtraConstraints(std::istream& in)
 			if (positions.size() != 2)
 			{
 				std::ostringstream os;
-				os << "- "sv << NAME << "约束错误："sv << line << " 点数错误\n"sv;
-				std::cerr << os.str();
+				os << "- "sv << NAME << "输入错误："sv << line << "\n"sv;
 				throw std::runtime_error(os.str());
 			}
 			ContinuousPositions.emplace_back(positions[0], positions[1]);

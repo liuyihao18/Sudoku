@@ -36,9 +36,7 @@ bool IO::ParseLine(const std::string& line, std::vector<Position>& positions,
 			|| p.first >= ROW_SIZE || p.second >= COL_SIZE)
 		{
 			std::ostringstream os;
-			os << "- "sv << sudokuName << "输入错误："sv
-				<< p << "\n"sv;
-			std::cerr << os.str();
+			os << "- "sv << sudokuName << "输入错误："sv << line << "\n"sv;
 			throw std::runtime_error(os.str());
 		}
 		positions.emplace_back(p);
@@ -64,9 +62,7 @@ bool IO::ParseLine(const std::string& line, NumType& headNum, std::vector<Positi
 			|| p.first >= ROW_SIZE || p.second >= COL_SIZE)
 		{
 			std::ostringstream os;
-			os << "- "sv << sudokuName << "输入错误："sv
-				<< p << "\n"sv;
-			std::cerr << os.str();
+			os << "- "sv << sudokuName << "输入错误："sv << line << "\n"sv;
 			throw std::runtime_error(os.str());
 		}
 		positions.emplace_back(p);

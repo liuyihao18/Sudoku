@@ -57,8 +57,7 @@ namespace
 				default:
 					{
 						std::ostringstream os;
-						os << "- "sv << NAME << "约束错误：("sv << c << ") 关系未知\n"sv;
-						std::cerr << os.str();
+						os << "- "sv << NAME << "输入错误：'"sv << c << "'\n"sv;
 						throw std::runtime_error(os.str());
 					}
 				}
