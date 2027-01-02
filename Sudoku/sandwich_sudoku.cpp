@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 
 #include "sandwich_sudoku.h"
 
@@ -8,7 +8,7 @@
 
 namespace
 {
-	constexpr auto NAME = "ÈıÃ÷ÖÎÊı¶À"sv;
+	constexpr auto NAME = "ä¸‰æ˜æ²»æ•°ç‹¬"sv;
 
 	const bool registered = Registry::GetInstance().RegisterSudoku(
 		SudokuType::Sandwich,
@@ -31,9 +31,9 @@ std::string_view SandwichSudoku::GetName() const
 void SandwichSudoku::ReadExtraConstraints(std::istream& in)
 {
 	/**
-	 * ÈıÃ÷ÖÎÊı¶À¶îÍâÔ¼ÊøÊäÈë¸ñÊ½£º
-	 *   - µÚÒ»ĞĞÎªÃ¿Ò»ÁĞµÄÈıÃ÷ÖÎ
-	 *   - µÚ¶şĞĞÎªÃ¿Ò»ĞĞµÄÈıÃ÷ÖÎ
+	 * ä¸‰æ˜æ²»æ•°ç‹¬é¢å¤–çº¦æŸè¾“å…¥æ ¼å¼ï¼š
+	 *   - ç¬¬ä¸€è¡Œä¸ºæ¯ä¸€åˆ—çš„ä¸‰æ˜æ²»
+	 *   - ç¬¬äºŒè¡Œä¸ºæ¯ä¸€è¡Œçš„ä¸‰æ˜æ²»
 	 */
 	size_t i = 0;
 	std::array<std::vector<NumType>*, 2> Sandwiches =
@@ -58,7 +58,7 @@ void SandwichSudoku::CheckExtraConstraints() const
 		if (Sandwitches.size() != 9)
 		{
 			std::ostringstream os;
-			os << "- "sv << NAME << "Ô¼Êø´íÎó\n"sv;
+			os << "- "sv << NAME << "çº¦æŸé”™è¯¯\n"sv;
 			throw std::runtime_error(os.str());
 		}
 	};

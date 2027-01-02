@@ -1,20 +1,20 @@
-#pragma once
+ï»¿#pragma once
 
 enum class SudokuType : std::uint8_t
 {
 	None = 0,
-	Standard = 1,     // ±ê×¼Êı¶À
-	Killer = 2,       // É±ÊÖÊı¶À
-	Thermometer = 3,  // ÎÂ¶È¼ÆÊı¶À
-	OddEven = 4,      // ÆæÅ¼Êı¶À
-	Continuous = 5,   // Á¬ĞøÊı¶À
-	NoHorse = 6,      // ÎŞÂíÊı¶À
-	Diagonal = 7,     // ¶Ô½ÇÏßÊı¶À
-	Comparison = 8,   // Êı±ÈÊı¶À
-	Arrow = 9,        // ¼ıÍ·Êı¶À
-	Window = 10,      // ´°¿ÚÊı¶À
-	SmallKiller = 11, // Ğ¡É±ÊÖÊı¶À
-	Sandwich = 12,    // ÈıÃ÷ÖÎÊı¶À
+	Standard = 1,     // æ ‡å‡†æ•°ç‹¬
+	Killer = 2,       // æ€æ‰‹æ•°ç‹¬
+	Thermometer = 3,  // æ¸©åº¦è®¡æ•°ç‹¬
+	OddEven = 4,      // å¥‡å¶æ•°ç‹¬
+	Continuous = 5,   // è¿ç»­æ•°ç‹¬
+	NoHorse = 6,      // æ— é©¬æ•°ç‹¬
+	Diagonal = 7,     // å¯¹è§’çº¿æ•°ç‹¬
+	Comparison = 8,   // æ•°æ¯”æ•°ç‹¬
+	Arrow = 9,        // ç®­å¤´æ•°ç‹¬
+	Window = 10,      // çª—å£æ•°ç‹¬
+	SmallKiller = 11, // å°æ€æ‰‹æ•°ç‹¬
+	Sandwich = 12,    // ä¸‰æ˜æ²»æ•°ç‹¬
 };
 
 struct SudokuMetaData

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 
 #include "utils.h"
 
@@ -21,8 +21,8 @@ void Utils::CheckContinuous(const Position& p1, const Position& p2, const size_t
 		distance > minDistance)
 	{
 		std::ostringstream os;
-		os << "- "sv << sudokuName << "Ô¼Êø´íÎó£º"sv
-			<< p1 << " -> "sv << p2 << " ²»Á¬Ðø\n"sv;
+		os << "- "sv << sudokuName << "çº¦æŸé”™è¯¯ï¼š"sv
+			<< p1 << " -> "sv << p2 << " ä¸è¿žç»­\n"sv;
 		throw std::runtime_error(os.str());
 	}
 }
@@ -56,7 +56,7 @@ void Utils::CheckAreaContinuous(const std::span<const Position> positions, size_
 		if (minDistance > threshold)
 		{
 			std::ostringstream os;
-			os << "- "sv << sudokuName << "Ô¼Êø´íÎó£ºÇøÓò²»Á¬Ðø\n"sv;
+			os << "- "sv << sudokuName << "çº¦æŸé”™è¯¯ï¼šåŒºåŸŸä¸è¿žç»­\n"sv;
 			throw std::runtime_error(os.str());
 		}
 	}
